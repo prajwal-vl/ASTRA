@@ -1,0 +1,33 @@
+/* ASTRA application palette — deep burgundy, off-white, calm gray.
+   Warm off-white canvas, ivory cards, deep burgundy for interaction / active state, calm warm grays for text.
+   (Token names kept from the first design system so every component re-themes consistently.) */
+:root {
+  --background: #F7F4EF;
+  --background-secondary: #EFEBE5;
+  --surface: #FFFDFA;
+  --surface-secondary: #F9F6F2;
+  --primary: #7A1F35;          /* deep burgundy: actions, active state */
+  --primary-dark: #5C1527;
+  --primary-light: #EEDCE0;
+  --sage: #F4E8EA;             /* selected fills */
+  --sage-soft: #F3F0EC;        /* subtle fills / hover */
+  --cream: #FFFDFA;            /* sidebar */
+  --ivory: #FAF8F5;            /* inset wells, inputs */
+  --ink: #26221F;              /* primary text */
+  --ink-secondary: #57524E;    /* secondary text (calm gray) */
+  --muted: #7D7772;            /* labels (calm gray) */
+  --border: rgba(38,34,31,.09);
+  --border-strong: rgba(38,34,31,.17);
+  --success: #2F8F6A;
+  --warning: #C77D12;
+  --danger: #C0392B;
+  --info: #4F6D8A;
+  --copper: #B5562F;
+  --primary-rgb: 122,31,53;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --shadow-soft: 0 1px 2px rgba(38,34,31,.04), 0 4px 16px rgba(38,34,31,.05);
+  --shadow-card: 0 2px 4px rgba(38,34,31,.05), 0 12px 32px rgba(38,34,31,.08);
+}

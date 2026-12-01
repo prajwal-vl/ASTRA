@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+*.log
+.env
+.env.*
+!.env.example
+# Over the GitHub 100 MB limit and not used by the app
+frontend/public/astra_transparent.mov
