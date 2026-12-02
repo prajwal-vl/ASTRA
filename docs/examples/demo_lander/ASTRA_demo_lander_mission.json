@@ -1,0 +1,102 @@
+{
+  "format": "astra-mission",
+  "version": 1,
+  "id": "astra_demo_lander",
+  "name": "ASTRA demo lander (Moon)",
+  "spacecraft": {
+    "name": "ASTRA demo lander",
+    "lander": {
+      "dry_mass": 800.0,
+      "fuel_mass": 200.0,
+      "max_thrust": 3200.0,
+      "min_throttle": 0.15,
+      "isp": 300.0,
+      "max_lateral_thrust": 116.0,
+      "max_torque": [
+        120.0,
+        120.0,
+        60.0
+      ],
+      "rcs_arm": 1.0,
+      "inertia_full": [
+        301.54,
+        301.72,
+        388.63
+      ],
+      "footprint_radius": 1.7305,
+      "leg_height": 1.1014,
+      "ref_area": 6.4839
+    },
+    "limits": {
+      "max_vertical_speed": 2.0,
+      "max_horizontal_speed": 0.5,
+      "max_tilt_deg": 10.0,
+      "max_slope_deg": 12.0,
+      "max_rock_height": 0.4
+    },
+    "cad_total_mass_kg": 1000.0,
+    "sources": [],
+    "notes": [
+      "Sample spacecraft made for the ASTRA demo. Size, footprint, drag area, centre-of-mass height and inertia were measured from ASTRA_demo_lander.stl, assuming the mass is spread evenly.",
+      "Mass, engine, thruster and limit values are sample design values for the demo, not a real spacecraft."
+    ]
+  },
+  "environment": {
+    "base": "moon",
+    "gravity": 1.625,
+    "air_density": 0.0,
+    "wind": [
+      0.0,
+      0.0
+    ],
+    "gusts": 0.0,
+    "roughness": 6.0,
+    "slope_deg": 1.5,
+    "craters": 40,
+    "rocks_per_km2": 900.0,
+    "sun_elevation_deg": 30.0,
+    "sun_azimuth_deg": 90.0
+  },
+  "sensors": {
+    "radar": true,
+    "laser": true,
+    "trn": true,
+    "velocimeter": true,
+    "speed_camera": true,
+    "hazard": "lidar"
+  },
+  "landing": {
+    "start_position": [
+      -300.0,
+      150.0,
+      1400.0
+    ],
+    "start_velocity": [
+      6.0,
+      -3.0,
+      -28.0
+    ],
+    "target": [
+      0.0,
+      0.0
+    ],
+    "engine_start_height": 2400.0,
+    "seed": 1003,
+    "controller": "pid",
+    "hovers": [
+      {
+        "height": 150.0,
+        "seconds": 8.0
+      }
+    ]
+  },
+  "faults": [
+    {
+      "sensor": "radar",
+      "kind": "drift",
+      "trigger": "time",
+      "at": 20.0,
+      "value": 1.0
+    }
+  ]
+}
