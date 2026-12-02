@@ -51,10 +51,10 @@ export function ReplayBar({ r, onExit }: { r: ReturnType<typeof useReplay>; onEx
       <div className="flex flex-wrap items-center gap-2">
         <span className="chip !text-white !bg-[#7c3aed]">REPLAY</span>
         <span className="num text-[11px] text-ink2 truncate max-w-[220px]">{r.data?.run_uid ?? "loading…"}</span>
-        <button className="btn btn-primary !py-1.5" disabled={!fr.length} onClick={() => { if (r.i >= end) r.setI(0); r.setPlaying(!r.playing); }}>{r.playing ? "❚❚ Pause" : r.i >= end && end > 0 ? "↺ Replay" : "▶ Play"}</button>
+        <button className="btn btn-primary !py-1.5" disabled={!fr.length} onClick={() => { if (r.i >= end) r.setI(0); r.setPlaying(!r.playing); }}>{r.playing ? "Pause" : r.i >= end && end > 0 ? "Replay" : "Play"}</button>
         <select className="select !w-auto !py-1" value={r.rate} onChange={(e) => r.setRate(+e.target.value)}>{[1, 2, 4, 8, 16].map((x) => <option key={x} value={x}>{x}×</option>)}</select>
         <span className="num text-[11.5px] text-ink">t = {fmt(f?.t, 1)} s · {f?.phase ?? ""} · AGL {fmt(f?.truth?.agl, 0)} m</span>
-        <button className="btn btn-ghost !py-1.5 ml-auto" onClick={onExit}>✕ Exit replay</button>
+        <button className="btn btn-ghost !py-1.5 ml-auto" onClick={onExit}>Exit replay</button>
       </div>
       <input type="range" className="w-full accent-[#7c3aed] mt-2" min={0} max={Math.max(end, 0)} value={r.i} onChange={(e) => { r.setPlaying(false); r.setI(+e.target.value); }} />
       {r.err && <div className="text-[11.5px] text-danger mt-1">{r.err}</div>}

@@ -3,20 +3,21 @@ import { Canvas, ThreeEvent, useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import type { RoverSnapshot } from "../services/types";
-import { CameraRig, CamMode, FollowSun, Rocks, SkyDome, StableLine, ramp, useDust } from "./lib/scene";
+import { CameraRig, CamMode, FollowSun, Rocks, SkyDome, StableLine, Stars, ramp, useDust } from "./lib/scene";
 import { bilinear, gridGeometry } from "./lib/terrainMesh";
 import { fbmField, regolith } from "./lib/textures";
 import MarsLander from "./models/MarsLander";
-import RoverModel from "./models/RoverModel";
+import RoverModel, { type RoverSize } from "./models/RoverModel";
 
 const SUN: [number, number, number] = [0.55, 0.62, 0.45];
 const G_MARS = 3.72076;
 const toS = (x: number, y: number, z: number) => new THREE.Vector3(x, z, -y);
 const CLASS_RGB = [[0.55, 0.40, 0.31], [0.69, 0.46, 0.31], [0.80, 0.60, 0.40], [0.45, 0.33, 0.26]];
+const MOON_RGB = [[0.46, 0.46, 0.47], [0.52, 0.52, 0.53], [0.62, 0.61, 0.60], [0.38, 0.38, 0.39]];
 
 export type Overlay = "none" | "cost" | "slope";
 
-function useMarsGround(t: any) {
+function useGround(t: any, moon: boolean) {
   return useMemo(() => {
     const H: number[][] = t.heights; const res = t.resolution_m; const half = t.size_m / 2;
     const ph = (x: number, y: number) => bilinear(H, -half, -half, res, Math.max(-half, Math.min(half, x)), Math.max(-half, Math.min(half, y)));
@@ -25,7 +26,8 @@ function useMarsGround(t: any) {
     // ---- simulated arena (exact physics heightfield) ----
     const patch = gridGeometry(H, -half, -half, res, (x, y, _z, slope, c) => {
       const ci = Math.min(59, Math.max(0, Math.floor(x + half))), cj = Math.min(59, Math.max(0, Math.floor(y + half)));
-      const rgb = CLASS_RGB[t.classes[ci][cj]] || CLASS_RGB[1];
+      const colours = moon ? MOON_RGB : CLASS_RGB;
+      const rgb = colours[t.classes[ci][cj]] || colours[1];
       const v = 0.86 + (nz(x, y, 3) - 0.5) * 0.35 - Math.min(slope, 30) * 0.004;
       c.setRGB(rgb[0] * v, rgb[1] * v, rgb[2] * v);
     }, { uvScale: 2.5 });
@@ -45,7 +47,8 @@ function useMarsGround(t: any) {
       row.push((ph(x, y) - 0.35) * (1 - blend) + crater(x, y) * blend); } CH.push(row); }
     const context = gridGeometry(CH, c0, c0, cres, (x, y, z, slope, c) => {
       const v = 0.8 + (nz(x, y, 0.05) - 0.5) * 0.4; const wallTone = Math.min(1, slope / 25);
-      c.setRGB((0.66 - wallTone * 0.12) * v, (0.45 - wallTone * 0.1) * v, (0.32 - wallTone * 0.07) * v);
+      if (moon) c.setRGB((0.5 - wallTone * 0.08) * v, (0.5 - wallTone * 0.08) * v, (0.51 - wallTone * 0.08) * v);
+      else c.setRGB((0.66 - wallTone * 0.12) * v, (0.45 - wallTone * 0.1) * v, (0.32 - wallTone * 0.07) * v);
     }, { uvScale: 14, skip: (i, j) => { const x = c0 + i * cres, y = c0 + j * cres; return Math.abs(x) < 29 && Math.abs(y) < 29 && Math.abs(x + cres) < 29 && Math.abs(y + cres) < 29; } });
     const ground = (x: number, y: number) => (Math.abs(x) < half && Math.abs(y) < half ? ph(x, y) : bilinear(CH, c0, c0, cres, x, y));
     const rocks: [number, number, number, number][] = t.obstacles.map((o: number[]) => [o[0], ph(o[0], o[1]) + o[3] - o[2], -o[1], o[2]]);
@@ -53,7 +56,7 @@ function useMarsGround(t: any) {
     for (let k = 0; k < 420; k++) { const a = k * 2.399, r = 36 + ((k * 97) % 230); const x = Math.cos(a) * r, y = Math.sin(a) * r;
       deco.push([x, ground(x, y) + 0.05, -y, 0.15 + ((k * 37) % 10) / 10 * 0.6]); }
     return { patch, context, ground, rocks, deco };
-  }, [t]);
+  }, [t, moon]);
 }
 
 function OverlayCells({ t, grid, kind, ground }: { t: any; grid: any; kind: Overlay; ground: (x: number, y: number) => number }) {
@@ -87,7 +90,7 @@ function quatFromRPY(r: number, p: number, y: number) {
 }
 
 /** Traverse: rover pose, joints and wheel speeds straight from PyBullet telemetry (render-interpolated). */
-function TraverseRover({ snap, labels, roverPos }: { snap: RoverSnapshot; labels: boolean; roverPos: React.MutableRefObject<THREE.Vector3> }) {
+function TraverseRover({ snap, labels, roverPos, size, solar }: { size?: RoverSize; solar: boolean; snap: RoverSnapshot; labels: boolean; roverPos: React.MutableRefObject<THREE.Vector3> }) {
   const g = useRef<THREE.Group>(null!);
   const f = snap.frame;
   const tp = useRef(new THREE.Vector3()), tq = useRef(new THREE.Quaternion());
@@ -104,8 +107,9 @@ function TraverseRover({ snap, labels, roverPos }: { snap: RoverSnapshot; labels
   const mastYaw = Math.atan2(Math.sin(yaw), Math.cos(yaw)) * 0.7;
   return (
     <group ref={g}>
-      <RoverModel pose={{ rockerL: j.rocker_L_joint ?? 0, rockerR: j.rocker_R_joint ?? 0, bogieL: j.bogie_L_joint ?? 0, bogieR: j.bogie_R_joint ?? 0 }}
-        wheelSpeeds={f.wheels.speed} wheelHealth={f.wheels.health_est} mastYaw={mastYaw} labels={labels} faultGlow={f.faults_active.length > 0} />
+      <RoverModel pose={{ rockerL: j.rocker_L_joint ?? 0, rockerR: j.rocker_R_joint ?? 0, bogieL: j.bogie_L_joint ?? 0, bogieR: j.bogie_R_joint ?? 0,
+        steer: ["FL", "ML", "RL", "FR", "MR", "RR"].map((w) => j[`steer_${w}`] ?? 0) }}
+        wheelSpeeds={f.wheels.speed} wheelHealth={f.wheels.health_est} mastYaw={mastYaw} labels={labels} faultGlow={f.faults_active.length > 0} size={size} solar={solar} />
     </group>
   );
 }
@@ -135,13 +139,16 @@ export default function RoverScene({ snap, scene, cam, labels, lidar, overlay, c
   { snap: RoverSnapshot | null; scene: any; cam: CamMode; labels: boolean; lidar: boolean; overlay: Overlay; costmap: any; placing?: boolean; onPlace?: (x: number, y: number) => void }) {
   const mode = "traverse" as const;
   const t = scene.terrain;
-  const G = useMarsGround(t);
-  const reg = useMemo(() => regolith("mars"), []);
+  const moon = scene.world === "moon";
+  const size: RoverSize | undefined = scene.vehicle;
+  const bulk = Math.max(0.8, size?.length_scale ?? 1);
+  const G = useGround(t, moon);
+  const reg = useMemo(() => regolith(moon ? "moon" : "mars"), [moon]);
   const mats = useMemo(() => [1, 2].map(() => {
     const m = reg.map.clone(), n = reg.normal.clone(); m.needsUpdate = n.needsUpdate = true;
     return new THREE.MeshStandardMaterial({ vertexColors: true, map: m, normalMap: n, normalScale: new THREE.Vector2(1.4, 1.4), roughness: 0.96 });
   }), [reg]);
-  const dust = useDust({ max: 2500, gravity: G_MARS, drag: 1.4, color: "#c49a72", size: 0.12 });
+  const dust = useDust({ max: 2500, gravity: moon ? 1.625 : G_MARS, drag: moon ? 0 : 1.4, color: moon ? "#a9a9ab" : "#c49a72", size: 0.12 });
   dust.groundRef.current = (x, z) => G.ground(x, -z);
   const roverPos = useRef(new THREE.Vector3(t.start[0], G.ground(t.start[0], t.start[1]) + 0.6, -t.start[1]));
   const subject = () => roverPos.current;
@@ -172,10 +179,11 @@ export default function RoverScene({ snap, scene, cam, labels, lidar, overlay, c
   const goalV = V(goal, 0);
   return (
     <Canvas shadows dpr={[1, 1.75]} camera={{ fov: 50, near: 0.05, far: 6000, position: [t.start[0] - 30, 40, -t.start[1] + 30] }} style={{ cursor: placing ? "crosshair" : undefined }}>
-      <SkyDome horizon={storm > 0.05 ? "#c58c62" : "#d6ab83"} zenith={storm > 0.05 ? "#9b6c4c" : "#8a6f5c"} sunDir={SUN} sunColor="#fff0d8" />
-      <fog attach="fog" args={[storm > 0.05 ? "#bf8a62" : "#cfa47e", 90 * (1 - 0.85 * storm) + 4, 700 * (1 - 0.9 * storm) + 25]} />
-      <hemisphereLight args={["#f3dcc0", "#5a3d2a", 0.55]} />
-      <FollowSun subject={subject} direction={SUN} intensity={2.4 * (1 - 0.55 * storm)} color="#fff1dc" size={18} />
+      {moon ? <><color attach="background" args={["#000000"]} /><Stars /></>
+        : <SkyDome horizon={storm > 0.05 ? "#c58c62" : "#d6ab83"} zenith={storm > 0.05 ? "#9b6c4c" : "#8a6f5c"} sunDir={SUN} sunColor="#fff0d8" />}
+      {!moon && <fog attach="fog" args={[storm > 0.05 ? "#bf8a62" : "#cfa47e", 90 * (1 - 0.85 * storm) + 4, 700 * (1 - 0.9 * storm) + 25]} />}
+      <hemisphereLight args={moon ? ["#d8dce6", "#3a3a3d", 0.28] : ["#f3dcc0", "#5a3d2a", 0.55]} />
+      <FollowSun subject={subject} direction={SUN} intensity={2.4 * (1 - 0.55 * storm)} color={moon ? "#ffffff" : "#fff1dc"} size={18} />
       <mesh geometry={G.context} material={mats[1]} receiveShadow {...terrainEvents} />
       <mesh geometry={G.patch} material={mats[0]} receiveShadow {...terrainEvents} />
       {placing && <group ref={reticle} visible={false}><mesh rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[0.55, 0.75, 32]} /><meshBasicMaterial color="#ef4444" transparent opacity={0.9} depthWrite={false} /></mesh></group>}
@@ -188,8 +196,8 @@ export default function RoverScene({ snap, scene, cam, labels, lidar, overlay, c
         <mesh position={[0, 2.25, 0]}><octahedronGeometry args={[0.22]} /><meshStandardMaterial color={TASK_ICON[k.kind] || "#fff"} emissive={TASK_ICON[k.kind] || "#fff"} emissiveIntensity={k.status === "done" ? 0.1 : 0.6} /></mesh>
       </group>)}
       <StormDust level={storm} wind={envr.wind_speed ?? 0} center={roverPos} />
-      <Rocks rocks={G.rocks} color="#6e4f3d" />
-      <Rocks rocks={G.deco} color="#7a5a45" />
+      <Rocks rocks={G.rocks} color={moon ? "#6c6c6f" : "#6e4f3d"} />
+      <Rocks rocks={G.deco} color={moon ? "#77777a" : "#7a5a45"} />
       {mode === "traverse" && overlay !== "none" && costmap && <OverlayCells t={t} grid={costmap} kind={overlay} ground={G.ground} />}
       {!ops && <mesh position={V(t.start, 0.04)} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[0.7, 0.9, 48]} /><meshBasicMaterial color="#E7EEF7" transparent opacity={0.7} /></mesh>}
       {!ops && <group position={goalV}>
@@ -204,8 +212,8 @@ export default function RoverScene({ snap, scene, cam, labels, lidar, overlay, c
       {mode === "traverse" && est && <StableLine points={est} color="#67B7F7" lineWidth={1.4} dashed dashSize={0.4} gapSize={0.25} />}
       {mode === "traverse" && lidar && <points geometry={lidarGeom}><pointsMaterial color="#67F7E1" size={0.07} sizeAttenuation /></points>}
       {dust.points}
-      {snap && <TraverseRover snap={snap} labels={labels} roverPos={roverPos} />}
-      <CameraRig mode={cam} subject={subject} heading={heading} chaseDist={4.2} chaseHeight={1.8} lookAhead={2} overheadHeight={32}
+      {snap && <TraverseRover snap={snap} labels={labels} roverPos={roverPos} size={size} solar={moon && !!scene.vehicle?.real_size} />}
+      <CameraRig mode={cam} subject={subject} heading={heading} chaseDist={4.2 * bulk} chaseHeight={1.8 * bulk} lookAhead={2} overheadHeight={32}
         observer={toS(t.start[0] + 9, t.start[1] - 7, G.ground(t.start[0], t.start[1]) + 1.7)} />
     </Canvas>
   );

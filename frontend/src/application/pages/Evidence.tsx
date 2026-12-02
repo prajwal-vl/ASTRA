@@ -17,7 +17,7 @@ export default function Evidence() {
   const worlds = ds ? Object.keys(ds.worlds) : [];
   return (
     <div>
-      <PageHeader eyebrow="Hurdle · The Sensor That Lies" title={<>Hurdle <em>Evidence</em></>}>
+      <PageHeader eyebrow="How ASTRA finds a sensor that looks normal but is slowly wrong, using saved simulation data." title="Sensor fault evidence">
         <Link to="/app/landing?env=mars" className="btn btn-primary">Run it live</Link>
       </PageHeader>
       <ErrorNote error={ev.error} />

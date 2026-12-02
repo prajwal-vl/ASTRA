@@ -13,7 +13,7 @@ export default function Telemetry() {
   const detail = usePoll(() => (sel ? api.get(`/api/runs/${sel}`) : Promise.resolve(null)), 0, [sel]);
   return (
     <div>
-      <PageHeader eyebrow={`WebSocket ${connected ? "connected" : "disconnected"} · 10 Hz publication`} title="Telemetry">
+      <PageHeader eyebrow={`Live data from the running mission, 10 times a second. ${connected ? "Connected." : "Not connected."}`} title="Telemetry">
         <div className="flex rounded-full bg-sage p-1">{(["rover", "moon", "touchdown"] as const).map((m) => <button key={m} onClick={() => setMod(m)} className={`px-4 py-1.5 rounded-full text-[13px] ${mod === m ? "bg-surface shadow-soft" : "text-ink2"}`}>{m}</button>)}</div>
       </PageHeader>
       <ErrorNote error={runs.error} />

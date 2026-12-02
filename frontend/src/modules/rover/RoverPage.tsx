@@ -3,8 +3,12 @@ import { ErrorVsSigma, Series } from "../../charts/Series";
 import SimControls from "../../components/SimControls";
 import { CamSwitch, PhaseTimeline, Toggle } from "../../components/SimViewport";
 import { DecisionLog, Empty, ErrorNote, EventTimeline, Field, fmt, PageHeader, Panel, Stat } from "../../components/ui";
+import VehicleEditor from "../../components/VehicleEditor";
+import VehiclePresetPicker from "../../components/VehiclePresetPicker";
+import WorldCard from "../../components/WorldCard";
 import { usePoll } from "../../hooks/useChannel";
 import { api } from "../../services/api";
+import type { PresetSummary, SessionConfig } from "../../services/presets";
 import { useSim } from "../../stores/simulation";
 import type { CamMode } from "../../visualization/lib/scene";
 import type { Overlay } from "../../visualization/RoverScene";
@@ -46,30 +50,51 @@ export default function RoverPage() {
   const [err, setErr] = useState<string | null>(null);
   const [cfg, setCfg] = useState({ seed: 7, terrain: 1, controller: "astra", battery: 0.8, speed: 0.6, kinds: TASK_KINDS.map((k) => k[0]) });
   const [envp, setEnvp] = useState({ sandstorm: 0, wind_speed: 4, comms: true });
+  const [session, setSession] = useState<SessionConfig | null>(null);
+  const [busy, setBusy] = useState(false);
+  const preset = session?.preset ?? null;
+  const [vehicles, setVehicles] = useState(0);          // changes when a custom rover is saved
+  const onMoon = session?.resolved?.world === "moon";
   const terrains = usePoll(() => api.get("/api/rover/terrain"), 0);
+  const rovers = usePoll(() => api.get<PresetSummary[]>("/api/presets?module=rover"), 0, [vehicles]);
+  const terrainWarning = rovers.data?.find((p) => p.id === preset)?.terrain_warnings?.[cfg.terrain];
   const decisions = usePoll(() => api.get("/api/rover/decisions"), 2500, [live?.run_uid]);
   const costmap = usePoll(() => (overlay !== "none" ? api.get("/api/rover/costmap") : Promise.resolve(null)), 2500, [overlay, live?.run_uid]);
   const ops = (live as any)?.ops;
 
-  const configure = async (c = cfg) => {
-    setErr(null);
+  const configure = async (c = cfg, id: string | null = preset) => {
+    setErr(null); setBusy(true);
     try {
-      await api.post("/api/rover/config", { seed: c.seed, terrain: c.terrain, controller: c.controller, initial_battery: c.battery, max_speed: c.speed,
-        ground_ops: true, task_kinds: c.kinds });
-      if (envp.sandstorm > 0 || !envp.comms || envp.wind_speed !== 4) await api.post("/api/rover/environment", envp);
+      const request = { seed: c.seed, terrain: c.terrain, controller: c.controller, initial_battery: c.battery, max_speed: c.speed,
+        ground_ops: true, task_kinds: c.kinds };
+      if (id) await api.post(`/api/presets/${id}/apply`, { overrides: request });
+      else await api.post("/api/rover/config", request);
+      const now = await api.get<SessionConfig>("/api/rover/config");
+      setSession(now);
+      // the Moon has no wind or dust storms, so only keep the communication setting there
+      const weather = now.resolved?.world === "moon" ? { ...envp, sandstorm: 0, wind_speed: 0 } : envp;
+      if (now.resolved?.world === "moon" || weather.sandstorm > 0 || !weather.comms || weather.wind_speed !== 4) await api.post("/api/rover/environment", weather);
       ingest(await api.get("/api/rover/telemetry")); setScene(await api.get("/api/rover/scene"));
-    } catch (e: any) { setErr(e.message); }
+    } catch (e: any) { setErr(e.message); } finally { setBusy(false); }
+  };
+  const chooseVehicle = (id: string | null) => {
+    if (busy || id === preset) return;
+    if (window.confirm(id ? "Use this rover? The current mission will be reset." : "Leave this preset and use a custom setup? The current mission will be reset.")) void configure(cfg, id);
   };
   useEffect(() => { api.get("/api/rover/telemetry").then(ingest).catch((e) => setErr(e.message)); }, [ingest]);
   // this page always runs surface operations; switch the backend session over if it holds a plain traverse
-  useEffect(() => { api.get("/api/rover/config").then((c) => { const a = c.active;
+  useEffect(() => { api.get<SessionConfig>("/api/rover/config").then((c) => { const a = c.active; setSession(c);
     if (a) setCfg((x) => ({ ...x, seed: a.seed ?? x.seed, terrain: a.terrain ?? x.terrain, controller: a.controller ?? x.controller, battery: a.initial_battery ?? x.battery, speed: a.max_speed ?? x.speed, kinds: a.task_kinds?.length ? a.task_kinds : x.kinds }));
-    if (!a?.ground_ops) configure(); }).catch(() => {}); }, []); // eslint-disable-line
+    // never replace a preset or a mission in use just by opening this page
+    const inUse = !!c.preset || c.status === "running" || c.status === "paused";
+    if (!a?.ground_ops && !inUse) configure(cfg, null); }).catch((e) => setErr(e.message)); }, []); // eslint-disable-line
   useEffect(() => { if (live?.run_uid) api.get("/api/rover/scene").then(setScene).catch((e) => setErr(e.message)); }, [live?.run_uid]);
   useEffect(() => { const e = (live as any)?.environment; if (e) setEnvp(e); }, [live?.run_uid]); // eslint-disable-line
 
   const inject = async (ft: string) => { try { await api.post("/api/rover/faults", { fault_type: ft, duration: ft === "sensor_dropout" ? 45 : null }); } catch (e: any) { setErr(e.message); } };
-  const pushEnv = async (p: Partial<typeof envp>) => { const n = { ...envp, ...p }; setEnvp(n); try { await api.post("/api/rover/environment", n); } catch (e: any) { setErr(e.message); } };
+  const pushEnv = async (p: Partial<typeof envp>) => {
+    if (onMoon && (p.sandstorm !== undefined || p.wind_speed !== undefined)) { setErr("The Moon has no wind or dust storms."); return; }
+    const n = { ...envp, ...p }; setEnvp(n); try { await api.post("/api/rover/environment", n); } catch (e: any) { setErr(e.message); } };
   const place = async (x: number, y: number) => {
     try { const r = await api.post("/api/rover/obstacle", { x, y, radius: 0.6 }); setScene(await api.get("/api/rover/scene"));
       setNote(r.on_route ? "Obstacle placed ON the planned route — watch the rover perceive it with lidar and re-plan." : "Obstacle placed off the current route.");
@@ -90,25 +115,30 @@ export default function RoverPage() {
   const env = (live as any)?.environment || envp;
   return (
     <div>
-      <PageHeader eyebrow="Mars surface · after landing · fully autonomous" title={<>Rover <em>Ground</em> Operations</>}>
+      <PageHeader eyebrow={onMoon ? "Rover tasks on generated Moon-style ground." : "Rover tasks on generated Mars-style ground."} title="Rover">
         <SimControls module="rover" status={live?.status} speed={live?.speed} />
       </PageHeader>
+      <div className="panel px-5 py-4 mb-4 grid md:grid-cols-2 gap-4 items-start">
+        <VehiclePresetPicker module="rover" activeId={preset} resolved={preset ? session?.resolved : null} busy={busy} onChoose={chooseVehicle} refresh={vehicles} />
+        <WorldCard worldId={session?.resolved?.world ?? "mars"} vehicle="rover" gravity={session?.resolved?.gravity} />
+      </div>
+      {preset && <div className="mb-4"><VehicleEditor key={preset} module="rover" presetId={preset} disabled={busy} onSaved={() => setVehicles((n) => n + 1)} /></div>}
       <ErrorNote error={err || (live as any)?.error} />
       <div className="panel px-5 py-3 mb-5"><PhaseTimeline phases={mode === "SHELTERING" ? MODES : MODES.filter((m) => m !== "SHELTERING")} current={mode} failed={!!live?.result && !live.result.success} /></div>
       <div className="grid xl:grid-cols-[1fr_350px] gap-5">
         <div className="space-y-5 min-w-0">
           <div ref={stage} className="panel overflow-hidden relative" style={{ height: fs ? "100vh" : "66vh", minHeight: 460, borderRadius: fs ? 0 : undefined }}>
-            {scene ? <Suspense fallback={<div className="p-6 eyebrow">Loading Mars terrain…</div>}>
+            {scene ? <Suspense fallback={<div className="p-6 eyebrow">Loading terrain…</div>}>
               <RoverScene snap={live} scene={scene} cam={cam} labels={labels} lidar={lidar} overlay={overlay} costmap={costmap.data} placing={placing} onPlace={place} /></Suspense>
-              : <div className="h-full grid place-items-center eyebrow">Loading Mars terrain…</div>}
+              : <div className="h-full grid place-items-center eyebrow">Loading terrain…</div>}
             {/* overlay laid out in flow: toolbar, notices below it, HUD row at the bottom - nothing covers a button */}
             <div className="absolute inset-3 flex flex-col gap-2 pointer-events-none">
               <div className="flex flex-wrap justify-between gap-2 pointer-events-auto">
                 <CamSwitch value={cam} onChange={setCam} modes={[["chase", "Chase"], ["cinematic", "Orbit"], ["observer", "Lander view"], ["overhead", "Overhead"], ["free", "Free"]]} />
                 <div className="flex flex-wrap gap-2">
-                  <button className="hud px-3 py-1.5 text-[11.5px] text-[var(--danger)]" onClick={dropOnRoute}>⚠ Drop obstacle on route</button>
-                  <button className={`hud px-3 py-1.5 text-[11.5px] ${placing ? "!bg-[var(--danger)] !text-white" : "text-[var(--ink-secondary)]"}`} onClick={() => setPlacing(!placing)}>{placing ? "● Click the ground · done" : "＋ Place obstacles by clicking"}</button>
-                  <button className="hud px-3 py-1.5 text-[11.5px] text-[var(--ink-secondary)]" onClick={toggleFs}>{fs ? "⤡ Exit fullscreen" : "⛶ Fullscreen"}</button>
+                  <button className="hud px-3 py-1.5 text-[11.5px] text-[var(--danger)]" onClick={dropOnRoute}>Drop an obstacle on the route</button>
+                  <button className={`hud px-3 py-1.5 text-[11.5px] ${placing ? "!bg-[var(--danger)] !text-white" : "text-[var(--ink-secondary)]"}`} onClick={() => setPlacing(!placing)}>{placing ? "Click the ground, then click here when done" : "Place obstacles by clicking"}</button>
+                  <button className="hud px-3 py-1.5 text-[11.5px] text-[var(--ink-secondary)]" onClick={toggleFs}>{fs ? "Exit full screen" : "Full screen"}</button>
                   <Toggle on={labels} onClick={() => setLabels(!labels)}>Components</Toggle>
                   <Toggle on={lidar} onClick={() => setLidar(!lidar)}>LiDAR</Toggle>
                   <div className="seg hud !p-[3px]">{(["none", "cost", "slope"] as Overlay[]).map((o) => <button key={o} className={overlay === o ? "on" : ""} onClick={() => setOverlay(o)}>{o === "none" ? "No overlay" : o === "cost" ? "Cost" : "Slope"}</button>)}</div>
@@ -117,7 +147,7 @@ export default function RoverPage() {
               {fs && <div className="self-end hud px-2 py-1 pointer-events-auto"><SimControls module="rover" status={live?.status} speed={live?.speed} /></div>}
               <div className="flex flex-col gap-2 max-w-[440px] min-h-0 overflow-hidden">
                 {!env.comms && <div className="rounded-[10px] px-3 py-2 text-[11px]" style={{ background: "rgba(30,41,59,.88)", color: "#fff", border: "1px solid rgba(148,163,184,.6)" }}>
-                  <b>✕ COMMS LOST</b> — the rover continues autonomously; this view is the simulator's, the ground would only see buffered telemetry later.</div>}
+                  <b>Contact lost.</b> The rover keeps working on its own. You're seeing the simulator's view; mission control would only get this data later.</div>}
                 {env.sandstorm > 0.05 && <div className="rounded-[10px] px-3 py-2 text-[11px]" style={{ background: "rgba(120,53,15,.85)", color: "#fff" }}>
                   DUST STORM {fmt(env.sandstorm, 2)} · rover-measured optical depth τ = {fmt(ops?.dust_optical_depth, 1)} (returns to the lander above 3.5)</div>}
                 {ops?.mode === "SHELTERING" && <div className="hud px-3 py-2 text-[11px] text-[var(--warning)]">Sheltering at the lander ({ops.shelter_reason})</div>}
@@ -221,8 +251,9 @@ export default function RoverPage() {
             </div>
             <div className="mt-3 space-y-1">{TASK_KINDS.map(([k, l]) => <label key={k} className="flex items-center gap-2 text-[12.5px]">
               <input type="checkbox" checked={cfg.kinds.includes(k)} onChange={(e) => setCfg({ ...cfg, kinds: e.target.checked ? [...cfg.kinds, k] : cfg.kinds.filter((x) => x !== k) })} />{l}</label>)}</div>
-            {held && <p className="text-[11px] text-warning mt-2">Held-out terrain: use for evaluation only, never for tuning.</p>}
-            <button className="btn btn-sage mt-4 w-full justify-center" onClick={() => configure()}>Apply & reset mission</button>
+            {terrainWarning && <p className="text-[11px] text-warning mt-2" role="status">Terrain {cfg.terrain}: {terrainWarning}</p>}
+        {held && <p className="text-[11px] text-warning mt-2">Held-out terrain: use for evaluation only, never for tuning.</p>}
+            <button className="btn btn-sage mt-4 w-full justify-center" disabled={busy} onClick={() => configure()}>{busy ? "Setting up…" : "Apply & reset mission"}</button>
           </Panel>
           {live?.result && <Panel eyebrow="Mission result" title={live.result.success ? "Surface mission complete" : `Outcome: ${live.result.outcome}`}>
             <div className="grid grid-cols-2 gap-3">

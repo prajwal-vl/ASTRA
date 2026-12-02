@@ -5,8 +5,8 @@ import { scrollState } from "./PlanetScene";
 
 const PlanetScene = lazy(() => import("./PlanetScene"));
 
-const NAV = [["Overview", "overview"], ["Touchdown", "touchdown"], ["Rover", "rover"], ["Technology", "technology"],
-  ["Research", "research"], ["Mission Control", "docs"]] as const;
+const NAV = [["Overview", "overview"], ["Landing", "touchdown"], ["Rover", "rover"], ["Custom missions", "technology"],
+  ["Results", "research"], ["Get started", "docs"]] as const;
 
 function useReveal() {
   useEffect(() => {
@@ -65,27 +65,27 @@ export default function Landing() {
             <img src="/logo.png" alt="ASTRA" className="h-6 md:h-7 w-auto select-none" draggable={false} />
             <span className="hidden lg:inline land-eyebrow !text-[10px] !tracking-[.2em] opacity-70">Touchdown &amp; Rover Autonomy</span>
           </button>
-          <nav className="hidden md:flex items-center gap-7 text-[13px] text-white/70">
-            {NAV.map(([label, id]) => <button key={id} onClick={() => go(id)} className="hover:text-white transition-colors">{label}</button>)}
+          <nav className="hidden lg:flex items-center gap-6 xl:gap-7 text-[13px] text-white/70">
+            {NAV.map(([label, id]) => <button key={id} onClick={() => go(id)} className="hover:text-white transition-colors whitespace-nowrap">{label}</button>)}
           </nav>
-          <Link to="/app" className="rounded-full bg-[#dfeedd] text-[#16241b] px-4 py-2 text-[13px] font-medium hover:bg-white transition-colors">Enter ASTRA</Link>
+          <Link to="/app" className="rounded-full bg-[#dfeedd] text-[#16241b] px-4 py-2 text-[13px] font-medium hover:bg-white transition-colors whitespace-nowrap">Enter ASTRA</Link>
         </div>
       </header>
 
       <main className="relative z-10">
         <section id="hero" className="min-h-screen flex items-center px-4 md:px-12 pt-28 pb-16">
           <div className="max-w-[760px]">
-            <div className="land-eyebrow reveal" style={d(0)}>Autonomous Planetary Intelligence</div>
+            <div className="land-eyebrow reveal" style={d(0)}>Planetary landing and rover autonomy</div>
             <h1 className="h-display reveal text-[clamp(44px,8.2vw,112px)] mt-6" style={d(120)}>
-              Beyond Simulation.<br /><em className="text-[#c7e0bd]">Toward Autonomous Exploration.</em>
+              When a sensor lies,<br /><em className="text-[#c7e0bd]">the lander should still land.</em>
             </h1>
             <p className="reveal mt-7 max-w-[560px] text-[15px] md:text-[17px] leading-relaxed text-white/70" style={d(260)}>
-              ASTRA is an integrated planetary autonomy research platform combining physics-based touchdown simulation,
-              intelligent rover navigation, reinforcement learning and adaptive decision-making in a unified simulation environment.
+              ASTRA is a test lab for planetary lander and rover software. Fly Moon and Mars landings, add sensor faults and
+              late hazards, build your own mission from CAD or JSON, and see why ASTRA made each decision. Everything runs in simulation.
             </p>
             <div className="reveal mt-10 flex flex-wrap gap-3" style={d(380)}>
               <button onClick={() => go("overview")} className="rounded-full bg-[#dfeedd] text-[#16241b] px-6 py-3 text-sm font-medium hover:bg-white transition">Explore ASTRA</button>
-              <Link to="/app/mission-control" className="rounded-full glass px-6 py-3 text-sm hover:bg-white/10 transition">Enter Mission Control →</Link>
+              <Link to="/app" className="rounded-full glass px-6 py-3 text-sm hover:bg-white/10 transition">Open ASTRA</Link>
             </div>
           </div>
           <div className="absolute bottom-8 left-1/2 -translate-x-1/2 land-eyebrow opacity-60 animate-pulse">Scroll</div>
@@ -93,38 +93,38 @@ export default function Landing() {
 
         <Section id="overview">
           <div className="land-eyebrow reveal">01 — Platform</div>
-          <h2 className="h-display reveal text-5xl md:text-6xl mt-4" style={d(100)}>One environment. Two autonomous systems.</h2>
+          <h2 className="h-display reveal text-5xl md:text-6xl mt-4" style={d(100)}>One lab for landers and rovers.</h2>
           <p className="reveal mt-6 text-white/70 leading-relaxed" style={d(200)}>
-            ASTRA studies how planetary robots perceive, estimate their own state, predict outcomes and decide — when the
-            terrain is unknown and their own hardware may fail. Every number on screen comes from a computation; every
-            autonomous decision is logged with the evidence that produced it.
+            ASTRA tests how a spacecraft works out where it is, which sensors to trust and where it's safe to land, when the
+            ground is unknown and its own sensors may fail. Every number comes from a simulation run, and every decision is
+            saved with the evidence behind it.
           </p>
           <div className="reveal grid grid-cols-2 gap-3 mt-8" style={d(300)}>
-            {[["6-DOF", "rigid-body lander, RK4"], ["PyBullet", "six-wheel rocker-bogie"], ["EKF", "truth, estimate & covariance kept apart"], ["Matched", "seed-paired experiments"]].map(([a, b]) => (
+            {[["6-DOF", "lander physics, Moon and Mars"], ["Sensor groups", "a filter for each, so a faulty sensor can be left out"], ["CAD and JSON", "build and share your own mission"], ["384 tests", "automated software checks passing"]].map(([a, b]) => (
               <div key={a} className="glass p-4"><div className="h-display text-2xl">{a}</div><div className="text-xs text-white/60 mt-1">{b}</div></div>))}
           </div>
         </Section>
 
         <Section id="touchdown" align="right">
-          <div className="land-eyebrow reveal">02 — ASTRA Touchdown</div>
-          <h2 className="h-display reveal text-5xl md:text-6xl mt-4" style={d(100)}>Land where it is safe — not where it was planned.</h2>
+          <div className="land-eyebrow reveal">02 — Landing</div>
+          <h2 className="h-display reveal text-5xl md:text-6xl mt-4" style={d(100)}>Find the faulty sensor. Land with the rest.</h2>
           <p className="reveal mt-6 text-white/70 leading-relaxed" style={d(200)}>
-            Powered descent on Mars with a 12-state Extended Kalman Filter, cascade PID, constrained Model Predictive Control
-            and a PPO policy. Close-range lidar maps boulders the orbital map never saw; if the target turns hazardous, the
-            lander evaluates reachable alternatives against fuel and control authority — and diverts physically, never by teleport.
+            Fly a Vikram-style lander on the Moon, or InSight-class and reference landers on Mars. ASTRA runs a navigation filter
+            for every group of sensors, so when a radar, TRN or velocimeter slowly drifts, it can find the faulty one and keep
+            landing with the others. Its camera or LiDAR checks the site as it descends and moves to a safer one if a hazard appears.
           </p>
           <ul className="reveal mt-6 space-y-2 text-sm text-white/65" style={d(300)}>
-            <li>— Variable-mass dynamics, throttle lag, RCS torques</li><li>— Hazard assessment under estimation uncertainty</li><li>— Mission supervisor from entry to touchdown</li>
+            <li>— One or two drifting sensors found during descent</li><li>— Late hazards found by the landing camera</li><li>— A crash warning before an impossible start</li>
           </ul>
         </Section>
 
         <Section id="rover">
-          <div className="land-eyebrow reveal">03 — ASTRA Rover</div>
+          <div className="land-eyebrow reveal">03 — Rover</div>
           <h2 className="h-display reveal text-5xl md:text-6xl mt-4" style={d(100)}>When the rover breaks, the plan should bend.</h2>
           <p className="reveal mt-6 text-white/70 leading-relaxed" style={d(200)}>
-            A physical six-wheel rover on five deterministic terrains. Four injected faults — sensor dropout, terrain
-            misclassification, power-drain spikes and actuator degradation — are detected from evidence, classified with
-            confidence, and answered with fault-specific replanning. A fixed-rule baseline faces identical conditions.
+            Drive Pragyan on Moon-style ground or Perseverance on Mars, at their published main sizes, with six-wheel physics.
+            Add sensor dropouts, terrain mistakes, power drains or weak wheels. ASTRA spots each fault, re-plans its route and
+            returns to the lander, while a fixed-rule rover faces the same conditions.
           </p>
         </Section>
 
@@ -135,38 +135,38 @@ export default function Landing() {
             {["Sense", "Estimate", "Predict", "Decide", "Act", "Verify", "Adapt"].map((s, i) => (
               <span key={s} className="glass px-4 py-2 text-sm" style={{ transitionDelay: `${300 + i * 70}ms` }}>{s}</span>))}
           </div>
-          <p className="reveal mt-8 text-white/60 text-sm" style={d(400)}>Implemented as real interfaces — state manager, prediction engine, decision engine, independent safety supervisor and decision audit.</p>
+          <p className="reveal mt-8 text-white/60 text-sm" style={d(400)}>Each step is a real part of the software, and every decision is saved so you can check it afterwards.</p>
         </Section>
 
         <Section id="technology" align="right">
-          <div className="land-eyebrow reveal">05 — Physics &amp; intelligence</div>
-          <h2 className="h-display reveal text-5xl md:text-6xl mt-4" style={d(100)}>Rates that never depend on the renderer.</h2>
+          <div className="land-eyebrow reveal">05 — Custom missions</div>
+          <h2 className="h-display reveal text-5xl md:text-6xl mt-4" style={d(100)}>Your spacecraft. Your planet.</h2>
           <div className="reveal glass p-6 mt-8 font-mono text-[12px] leading-7 text-white/75" style={d(220)}>
-            <div className="flex justify-between"><span>Lander physics (RK4)</span><span>100 Hz</span></div>
-            <div className="flex justify-between"><span>Rover physics (PyBullet)</span><span>120 Hz</span></div>
-            <div className="flex justify-between"><span>Guidance / control</span><span>20 · 10 Hz</span></div>
-            <div className="flex justify-between"><span>Lidar hazard mapping</span><span>1 · 5 Hz</span></div>
-            <div className="flex justify-between"><span>Telemetry websocket</span><span>10 Hz</span></div>
-            <div className="flex justify-between text-white/45"><span>3D rendering</span><span>display rate, interpolated</span></div>
+            <div className="flex justify-between gap-4"><span>Spacecraft</span><span className="text-right">CAD, JSON or a built-in lander</span></div>
+            <div className="flex justify-between gap-4"><span>Environment</span><span className="text-right">gravity, air, wind, ground, sunlight</span></div>
+            <div className="flex justify-between gap-4"><span>Sensors</span><span className="text-right">radar, laser, TRN, velocimeter, cameras</span></div>
+            <div className="flex justify-between gap-4"><span>Faults</span><span className="text-right">drift, dropout or extra noise</span></div>
+            <div className="flex justify-between gap-4"><span>Checks</span><span className="text-right">missing values, limits, thrust, fuel</span></div>
+            <div className="flex justify-between gap-4 text-white/45"><span>Required values</span><span className="text-right">never guessed</span></div>
           </div>
         </Section>
 
         <Section id="research">
-          <div className="land-eyebrow reveal">06 — Experimental research</div>
-          <h2 className="h-display reveal text-5xl md:text-6xl mt-4" style={d(100)}>Results you can reproduce — or refute.</h2>
+          <div className="land-eyebrow reveal">06 — Results</div>
+          <h2 className="h-display reveal text-5xl md:text-6xl mt-4" style={d(100)}>We show what failed, too.</h2>
           <p className="reveal mt-6 text-white/70 leading-relaxed" style={d(200)}>
-            Held-out terrains never touched during development. Matched seeds and fault schedules for both controllers.
-            Completion rates with Wilson intervals, paired McNemar and Wilcoxon tests, and every configuration, software
-            version and run identifier stored. Incomplete experiments are shown as incomplete.
+            In our development tests, the new navigation landed 282 of 284 fault flights, compared with 217 for the old
+            version, and never blamed a working sensor. These tests helped us improve ASTRA, so they aren't independent proof,
+            and the final test on unseen missions hasn't been run yet. Every result keeps its seed and settings.
           </p>
         </Section>
 
         <Section id="docs" align="center">
-          <div className="land-eyebrow reveal">07 — Mission Control</div>
+          <div className="land-eyebrow reveal">07 — Get started</div>
           <h2 className="h-display reveal text-6xl md:text-7xl mt-4" style={d(100)}>Take the controls.</h2>
-          <p className="reveal mt-6 text-white/70" style={d(200)}>Configure a descent, inject a boulder field, break a wheel — and read why the system did what it did.</p>
+          <p className="reveal mt-6 text-white/70" style={d(200)}>Choose a demo, make a sensor drift, add a hazard or build your own mission, then read why ASTRA did what it did.</p>
           <div className="reveal mt-10 flex flex-wrap justify-center gap-3" style={d(300)}>
-            <Link to="/app/mission-control" className="rounded-full bg-[#dfeedd] text-[#16241b] px-7 py-3 text-sm font-medium hover:bg-white transition">Enter Mission Control</Link>
+            <Link to="/app/landing" className="rounded-full bg-[#dfeedd] text-[#16241b] px-7 py-3 text-sm font-medium hover:bg-white transition">Open the landing simulation</Link>
             <Link to="/app/landing?env=moon&type=apollo" className="rounded-full glass px-7 py-3 text-sm hover:bg-white/10 transition">Watch a Moon landing</Link>
           </div>
         </Section>
@@ -179,7 +179,7 @@ export default function Landing() {
               <Link to="/app" className="hover:text-white">Application</Link>
             </div>
           </div>
-          <div className="mt-8 text-xs text-white/35">Research simulation platform. Results shown in the application are generated by actual simulation runs.</div>
+          <div className="mt-8 text-xs text-white/35">A simulation tool, not flight software. Results in the app come from real simulation runs.</div>
         </footer>
       </main>
     </div>

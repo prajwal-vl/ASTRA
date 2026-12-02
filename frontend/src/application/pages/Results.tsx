@@ -44,7 +44,7 @@ export default function Results() {
     : { t: fr.t, err: Math.hypot(...fr.error.position), sig: Math.hypot(...fr.estimate.sigma.slice(0, 3)), herr: fr.error.position[2], hsig: fr.estimate.sigma[2] });
   return (
     <div>
-      <PageHeader eyebrow="Generated from stored trials only" title="Results & Analytics">
+      <PageHeader eyebrow="Charts made only from saved batch experiments." title="Results">
         <div className="flex rounded-full bg-sage p-1">{(["held", "dev"] as const).map((s) => <button key={s} onClick={() => setSplit(s)} className={`px-4 py-1.5 rounded-full text-[13px] ${split === s ? "bg-surface shadow-soft" : "text-ink2"}`}>{s === "held" ? "Held-out terrains" : "Development terrains"}</button>)}</div>
       </PageHeader>
       <ErrorNote error={rover.error} />

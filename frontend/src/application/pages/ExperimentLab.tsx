@@ -43,7 +43,7 @@ export default function ExperimentLab() {
   const n = f.trials * f.conditions.length * f.controllers.length * (f.module === "rover" ? f.terrains.length : 1);
   return (
     <div>
-      <PageHeader eyebrow="Matched, reproducible batches" title="Experiment Lab" />
+      <PageHeader eyebrow="Run many missions with the same settings and seeds, then compare the results." title="Batch experiments" />
       <ErrorNote error={err || list.error} />
       <div className="grid xl:grid-cols-[360px_minmax(0,1fr)] gap-5">
         <div className="space-y-5">

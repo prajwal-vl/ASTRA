@@ -1,4 +1,4 @@
-/** ASTRA application design system: mild green + cream. Tokens are CSS variables (src/styles/tokens.css). */
+/** ASTRA application design system: quiet instrument panel. Tokens are CSS variables (src/styles/tokens.css). */
 export default {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
@@ -15,7 +15,7 @@ export default {
       boxShadow: { soft: "var(--shadow-soft)", card: "var(--shadow-card)" },
       fontFamily: {
         display: ['"Instrument Serif"', "Georgia", "serif"],
-        sans: ['"Inter"', "system-ui", "sans-serif"],
+        sans: ['"IBM Plex Sans"', "system-ui", "sans-serif"],
         mono: ['"JetBrains Mono"', "ui-monospace", "monospace"],
       },
     },

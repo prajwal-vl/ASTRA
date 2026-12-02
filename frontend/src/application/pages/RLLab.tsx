@@ -16,9 +16,16 @@ export default function RLLab() {
   const evals = (detail.data?.metrics || []).filter((m: any) => m.type === "eval");
   const meta = detail.data?.metadata;
   const start = async () => { setErr(null); try { const r = await api.post("/api/touchdown/training", form); setSel(r.run_id); runs.refresh(); } catch (e: any) { setErr(e.message); } };
+  const stop = async (id: string) => {
+    if (!window.confirm("Stop this training run? It can't be resumed, and its model won't be used.")) return;
+    setErr(null);
+    try { await api.post(`/api/touchdown/training/${id}/stop`); } catch (e: any) { setErr(e.message); }
+    runs.refresh(); detail.refresh();
+  };
+  const alive = !!list.find((r) => r.run_id === current)?.process_alive;
   return (
     <div>
-      <PageHeader eyebrow="Proximal Policy Optimization · Stable-Baselines3" title="Reinforcement Learning Lab" />
+      <PageHeader eyebrow="Train and test neural network controllers. The current network learned by copying PID." title="Learning lab" />
       <ErrorNote error={err || runs.error} />
       <div className="grid lg:grid-cols-[340px_1fr] gap-5">
         <div className="space-y-5">
@@ -41,10 +48,19 @@ export default function RLLab() {
         </div>
         <div className="space-y-5 min-w-0">
           {meta ? <>
-            <Panel eyebrow={current ?? ""} title="Run summary">
+            {meta.test && <Panel eyebrow={`${meta.status === "completed" ? "Passed" : "Did not pass"}, no reinforcement learning`} title="Network that copies PID">
+              <p className="text-[12.5px] text-ink2 mb-3">A small neural network learned from {meta.demo_flights} simulated PID flights, for {meta.trained_for} only. It then flew {meta.test.episodes} new test flights. PID flew the same ones. <b>PID is still the default.</b></p>
+              <table className="table"><thead><tr><th></th><th>landed within 10 m</th><th>average landing error [m]</th></tr></thead><tbody>
+                {([["Network", meta.test], ["PID, same flights", meta.pid_on_the_same_flights]] as const).map(([n, r]) => r && <tr key={n}><td>{n}</td>
+                  <td className="num">{Math.round(r.success_rate * r.episodes)} of {r.episodes}</td><td className="num">{fmt(r.mean_landing_error_m, 2)}</td></tr>)}
+              </tbody></table>
+              {meta.pass_rules && <p className="text-[11.5px] text-muted mt-2">Pass rules, set before training: at least {fmt(meta.pass_rules.min_success_rate * 100, 0)}% successful and an average error of {meta.pass_rules.max_mean_landing_error_m} m or less. These are simulation results only.</p>}
+            </Panel>}
+            <Panel eyebrow={current ?? ""} title="Run summary"
+              right={alive && current ? <button className="btn btn-ghost" onClick={() => stop(current)}>Stop training</button> : undefined}>
               <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-                <Stat label="Status" value={meta.status} tone={meta.status === "failed" ? "bad" : undefined} />
-                <Stat label="Timesteps" value={train.length ? train[train.length - 1].timesteps.toLocaleString() : 0} sub={`target ${meta.timesteps_target?.toLocaleString()}`} />
+                <Stat label="Status" value={meta.status} tone={["failed", "not_passed"].includes(meta.status) ? "bad" : undefined} />
+                <Stat label="Timesteps" value={train.length ? train[train.length - 1].timesteps.toLocaleString() : 0} sub={meta.timesteps_target ? `target ${meta.timesteps_target.toLocaleString()}` : "no reinforcement learning"} />
                 <Stat label="Episodes" value={train.length ? train[train.length - 1].episodes : 0} />
                 <Stat label="Last eval success" value={evals.length ? `${fmt(evals[evals.length - 1].success_rate * 100, 0)}%` : "—"} />
                 <Stat label="Env version" value={meta.environment_version ? "v2" : "v1"} />

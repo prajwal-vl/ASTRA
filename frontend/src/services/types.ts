@@ -30,7 +30,16 @@ export interface TouchdownFrame {
 export interface TouchdownSnapshot extends Partial<SessionInfo> {
   module: "touchdown"; t: number; phase: string; frame: TouchdownFrame; site_status: any; diversions: number;
   result: any; events: MissionEvent[]; predicted_trajectory?: number[][]; desired_trajectory?: number[][];
+  navigation?: NavigationStatus | null;
   mpc_prediction?: number[][]; actual_trajectory?: number[][]; estimated_trajectory?: number[][];
+}
+
+/** Response to lost navigation. null or missing when the new sensor rules are off, and in older runs. */
+export interface NavigationStatus {
+  state: string; problems: string[]; response: string; no_safe_option: string[];
+  noise_scale: Record<string, number>; disputed_heights_m: Record<string, number>;
+  fuel: { needed_kg?: number | null; available_kg?: number; reserve_kg?: number; fits?: boolean };
+  braking_for_lower_height: boolean; holding_sideways: boolean; missing: string[];
 }
 
 export interface RoverFrame {

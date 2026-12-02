@@ -24,11 +24,11 @@ export default function SimControls({ module, status, speed, onChange }: { modul
     <div>
       <div className="flex flex-wrap items-center gap-2">
         <StatusPill status={status} />
-        <button className="btn btn-primary" disabled={busy || running || paused} onClick={() => call("start", { speed: spd })}>▶ Start</button>
-        <button className="btn btn-ghost" disabled={busy || !running} onClick={() => call("pause")}>❚❚ Pause</button>
-        <button className="btn btn-ghost" disabled={busy || !paused} onClick={() => call("resume")}>↻ Resume</button>
-        <button className="btn btn-ghost" disabled={busy || !(running || paused)} onClick={() => call("stop")}>■ Stop</button>
-        <button className="btn btn-ghost" disabled={busy} onClick={() => call("reset")}>⟲ Reset</button>
+        <button className="btn btn-primary" disabled={busy || running || paused} onClick={() => call("start", { speed: spd })}>Start</button>
+        <button className="btn btn-ghost" disabled={busy || !running} onClick={() => call("pause")}>Pause</button>
+        <button className="btn btn-ghost" disabled={busy || !paused} onClick={() => call("resume")}>Resume</button>
+        <button className="btn btn-ghost" disabled={busy || !(running || paused)} onClick={() => call("stop")}>Stop</button>
+        <button className="btn btn-ghost" disabled={busy} onClick={() => call("reset")}>Reset</button>
         <label className="flex items-center gap-2 text-[12px] text-ink2 ml-1">
           Speed
           <select className="select !w-auto !py-1.5" value={spd} onChange={(e) => { const v = Number(e.target.value); setSpd(v); call("speed", { speed: v }); }}>

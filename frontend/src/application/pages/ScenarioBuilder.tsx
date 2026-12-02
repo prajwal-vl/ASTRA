@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { ErrorNote, Field, PageHeader, Panel } from "../../components/ui";
 import { usePoll } from "../../hooks/useChannel";
 import { api } from "../../services/api";
+import { confirmReplacePreset } from "../../services/presets";
 import { FAULTS } from "../../modules/rover/RoverPage";
 
 /** Merge a partial backend config over complete defaults without dropping nested fields. */
@@ -26,10 +27,17 @@ export default function ScenarioBuilder() {
     planet: { gravity: 3.72076, rho0: 0.02, scale_height: 11100, wind: [4, -2, 0], gust_std: 1.5 }, terrain: { rock_density_per_km2: 900, n_craters: 14, roughness_m: 6, hazard_at_target: false },
     lander: { fuel_mass: 450, max_thrust: 10000, isp: 225 }, supervisor: { ignition_agl: 2400, assessment_agl: 450 }, enable_diversion: true });
   const [r, setR] = useState<any>({ seed: 7, terrain: 1, controller: "astra", initial_battery: 0.8, max_speed: 0.4, wheel_torque: 8, rover_mass: 64, duration: 600, faults: [] as any[] });
-  useEffect(() => { if (td.data?.active) setT((x: any) => deepMerge(x, td.data.active)); }, [td.data]);
+  // don't load a preset here: this form can't save all of its settings
+  useEffect(() => { if (td.data?.active && !td.data.preset) setT((x: any) => deepMerge(x, td.data.active)); }, [td.data]);
   const tv = terrains.data?.find((x: any) => x.variant === r.terrain);
   const payload = mod === "touchdown" ? t : { ...r, start: tv?.start, target: tv?.target };
-  const apply = async () => { setErr(null); try { await api.post(`/api/${mod}/config`, payload); nav(`/app/${mod}`); } catch (e: any) { setErr(e.message); } };
+  const apply = async () => {
+    setErr(null);
+    try {
+      if (!(await confirmReplacePreset(mod))) return;
+      await api.post(`/api/${mod}/config`, payload); nav(`/app/${mod}`);
+    } catch (e: any) { setErr(e.message); }
+  };
   const num = (obj: any, set: any, path: string[], step = "any") => (
     <input className="input num" type="number" step={step} value={path.reduce((o, k) => o?.[k], obj) ?? ""} onChange={(e) => {
       const v = +e.target.value; const c = structuredClone(obj); let o = c; path.slice(0, -1).forEach((k) => (o = o[k])); o[path[path.length - 1]] = v; set(c); }} />);
@@ -38,7 +46,7 @@ export default function ScenarioBuilder() {
       onChange={(e) => { const c = structuredClone(obj); (sub ? c[sub][key] : c[key])[i] = +e.target.value; set(c); }} />)}</div>);
   return (
     <div>
-      <PageHeader eyebrow="Design" title="Scenario Builder">
+      <PageHeader eyebrow="Choose a start, environment and faults, then send them to a mission." title="Scenarios">
         <div className="flex rounded-full bg-sage p-1">{(["touchdown", "rover"] as const).map((m) => <button key={m} onClick={() => setMod(m)} className={`px-4 py-1.5 rounded-full text-[13px] ${mod === m ? "bg-surface shadow-soft" : "text-ink2"}`}>{m}</button>)}</div>
       </PageHeader>
       <ErrorNote error={err} />
@@ -49,7 +57,7 @@ export default function ScenarioBuilder() {
               <Field label="Initial position E, N, Up [m]">{vec(t, setT, "initial_position")}</Field>
               <Field label="Initial velocity [m/s]">{vec(t, setT, "initial_velocity")}</Field>
               <div className="grid grid-cols-3 gap-2"><Field label="Fuel [kg]">{num(t, setT, ["lander", "fuel_mass"])}</Field><Field label="Max thrust [N]">{num(t, setT, ["lander", "max_thrust"])}</Field><Field label="Isp [s]">{num(t, setT, ["lander", "isp"])}</Field></div>
-              <div className="grid grid-cols-2 gap-2"><Field label="Controller"><select className="select" value={t.controller} onChange={(e) => setT({ ...t, controller: e.target.value })}><option value="pid">PID</option><option value="mpc">MPC</option><option value="ppo">PPO</option></select></Field>
+              <div className="grid grid-cols-2 gap-2"><Field label="Controller"><select className="select" value={t.controller} onChange={(e) => setT({ ...t, controller: e.target.value, ppo_guard: e.target.value === "ppo" ? "fallback" : "monitor" })}><option value="pid">PID</option><option value="mpc">MPC</option><option value="ppo">PPO</option></select></Field>
                 <Field label="Seed">{num(t, setT, ["seed"], "1")}</Field></div>
             </div>
           </Panel>
@@ -92,13 +100,13 @@ export default function ScenarioBuilder() {
               <select className="select" value={fa.fault_type} onChange={(e) => { const c = structuredClone(r); c.faults[i].fault_type = e.target.value; setR(c); }}>{FAULTS.map(([id, n]) => <option key={id} value={id}>{n}</option>)}</select>
               <input className="input num" type="number" value={fa.start} onChange={(e) => { const c = structuredClone(r); c.faults[i].start = +e.target.value; setR(c); }} />
               <input className="input num" type="number" placeholder="∞" value={fa.duration ?? ""} onChange={(e) => { const c = structuredClone(r); c.faults[i].duration = e.target.value ? +e.target.value : null; setR(c); }} />
-              <button className="btn btn-danger" onClick={() => setR({ ...r, faults: r.faults.filter((_: any, k: number) => k !== i) })}>✕</button></div>)}
+              <button className="btn btn-danger" onClick={() => setR({ ...r, faults: r.faults.filter((_: any, k: number) => k !== i) })}>Remove</button></div>)}
             <button className="btn btn-ghost" onClick={() => setR({ ...r, faults: [...r.faults, { fault_type: "sensor_dropout", start: 20, duration: 45 }] })}>+ Add fault (start s, duration s)</button>
           </Panel>
         </div>}
         <Panel eyebrow="Payload" title="Configuration preview">
           <pre className="num text-[10.5px] bg-sage-soft rounded-[12px] p-3 max-h-[520px] overflow-auto scroll-thin">{JSON.stringify(payload, null, 2)}</pre>
-          <button className="btn btn-primary mt-4 w-full justify-center" onClick={apply}>Send to {mod} session →</button>
+          <button className="btn btn-primary mt-4 w-full justify-center" onClick={apply}>Send to the {mod} session</button>
         </Panel>
       </div>
     </div>

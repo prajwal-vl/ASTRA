@@ -1,33 +1,34 @@
-/* ASTRA application palette — deep burgundy, off-white, calm gray.
-   Warm off-white canvas, ivory cards, deep burgundy for interaction / active state, calm warm grays for text.
-   (Token names kept from the first design system so every component re-themes consistently.) */
+/* ASTRA application palette: a quiet, cool instrument panel.
+   Neutral grey canvas, white working surfaces, one deep flight blue for actions and the current page.
+   Green, amber and red mean only "working", "warning" and "fault", so status stays easy to read.
+   (Token names are kept from the first design so every component picks up the new values.) */
 :root {
-  --background: #F7F4EF;
-  --background-secondary: #EFEBE5;
-  --surface: #FFFDFA;
-  --surface-secondary: #F9F6F2;
-  --primary: #7A1F35;          /* deep burgundy: actions, active state */
-  --primary-dark: #5C1527;
-  --primary-light: #EEDCE0;
-  --sage: #F4E8EA;             /* selected fills */
-  --sage-soft: #F3F0EC;        /* subtle fills / hover */
-  --cream: #FFFDFA;            /* sidebar */
-  --ivory: #FAF8F5;            /* inset wells, inputs */
-  --ink: #26221F;              /* primary text */
-  --ink-secondary: #57524E;    /* secondary text (calm gray) */
-  --muted: #7D7772;            /* labels (calm gray) */
-  --border: rgba(38,34,31,.09);
-  --border-strong: rgba(38,34,31,.17);
-  --success: #2F8F6A;
-  --warning: #C77D12;
-  --danger: #C0392B;
-  --info: #4F6D8A;
-  --copper: #B5562F;
-  --primary-rgb: 122,31,53;
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 18px;
-  --radius-xl: 24px;
-  --shadow-soft: 0 1px 2px rgba(38,34,31,.04), 0 4px 16px rgba(38,34,31,.05);
-  --shadow-card: 0 2px 4px rgba(38,34,31,.05), 0 12px 32px rgba(38,34,31,.08);
+  --background: #F1F3F5;
+  --background-secondary: #E8EBEF;
+  --surface: #FFFFFF;
+  --surface-secondary: #F7F8FA;
+  --primary: #1F4E8C;          /* flight blue: actions, current page */
+  --primary-dark: #173B6B;
+  --primary-light: #DCE6F3;
+  --sage: #E6EDF6;             /* selected fills */
+  --sage-soft: #F0F3F7;        /* hover and quiet fills */
+  --cream: #F7F8FA;            /* sidebar */
+  --ivory: #FFFFFF;            /* inputs and inset areas */
+  --ink: #16202C;              /* main text */
+  --ink-secondary: #485462;    /* secondary text */
+  --muted: #6A7380;            /* labels */
+  --border: rgba(22,32,44,.10);
+  --border-strong: rgba(22,32,44,.18);
+  --success: #1E7F55;
+  --warning: #A35F00;
+  --danger: #B42318;
+  --info: #2F5F8F;
+  --copper: #9A4A1F;
+  --primary-rgb: 31,78,140;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --shadow-soft: none;
+  --shadow-card: 0 8px 24px rgba(22,32,44,.10);
 }

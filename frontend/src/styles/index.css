@@ -6,53 +6,61 @@
 html, body, #root { height: 100%; }
 body { margin: 0; font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 
-/* ---------- application (cream / sage) ---------- */
-.app-root { background: var(--background); color: var(--ink); min-height: 100%; font-family: Inter, system-ui, sans-serif;
-  background-image: radial-gradient(1000px 500px at 90% -10%, rgba(var(--primary-rgb),.07), transparent 60%),
-                    radial-gradient(800px 400px at -10% 100%, rgba(217,100,58,.05), transparent 60%); }
-/* modern sans display type inside the application (the landing page keeps its editorial serif) */
-.app-root .h-display { font-family: Manrope, Inter, sans-serif; font-weight: 700; letter-spacing: -0.025em; line-height: 1.08; }
-.app-root .h-display em { font-style: normal; color: var(--primary); }
-.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); }
-.panel-soft { background: var(--sage-soft); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+/* ---------- application ---------- */
+.app-root { background: var(--background); color: var(--ink); min-height: 100%; font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-size: 14px; line-height: 1.5; }
+.app-root .h-display { font-family: "IBM Plex Sans", system-ui, sans-serif; font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; }
+.app-root .h-display em { font-style: normal; color: inherit; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+.panel-soft { background: var(--surface-secondary); border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); }
 .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-.app-root .eyebrow { font-family: Inter, sans-serif; font-weight: 600; letter-spacing: .08em; font-size: 10.5px; }
+.app-root .eyebrow { font-family: inherit; font-weight: 500; letter-spacing: 0; text-transform: none; font-size: 12px; color: var(--muted); }
 .h-display { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -.01em; line-height: 1.02; }
-.num { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
-.btn { display: inline-flex; align-items: center; gap: .5rem; border-radius: 999px; padding: .55rem 1.1rem; font-size: 13px; font-weight: 500;
-  transition: all .18s ease; border: 1px solid transparent; cursor: pointer; white-space: nowrap; }
+.num { font-variant-numeric: tabular-nums; }
+.app-root .num { font-family: inherit; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; border-radius: var(--radius-sm); padding: .45rem .9rem;
+  font-size: 13px; font-weight: 500; line-height: 1.35; transition: background-color .12s ease, border-color .12s ease, color .12s ease;
+  border: 1px solid transparent; cursor: pointer; white-space: nowrap; }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
-.btn-primary { background: var(--primary); color: #fff; font-weight: 600; box-shadow: 0 1px 2px rgba(var(--primary-rgb),.3); }
-.btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+.btn:focus-visible, .seg button:focus-visible, .app-root a:focus-visible, .app-root summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.btn-primary, .btn-sage { background: var(--primary); color: #fff; }
+.btn-primary:hover:not(:disabled), .btn-sage:hover:not(:disabled) { background: var(--primary-dark); }
 .btn-ghost { background: var(--surface); border-color: var(--border-strong); color: var(--ink); }
 .btn-ghost:hover:not(:disabled) { background: var(--sage-soft); }
-.btn-sage { background: var(--sage); color: var(--primary-dark); border-color: rgba(var(--primary-rgb),.25); font-weight: 600; }
-.btn-sage:hover:not(:disabled) { background: var(--primary-light); }
-.btn-danger { background: #FFF5F5; color: var(--danger); border-color: rgba(224,49,49,.25); }
+.btn-danger { background: var(--surface); color: var(--danger); border-color: rgba(180,35,24,.35); }
+.btn-danger:hover:not(:disabled) { background: #FDF1F0; }
 .input, .select { width: 100%; background: var(--ivory); border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
-  padding: .5rem .7rem; font-size: 13px; color: var(--ink); outline: none; }
-.input:focus, .select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(var(--primary-rgb),.15); }
-.label { font-size: 11px; color: var(--ink-secondary); font-weight: 500; margin-bottom: .25rem; display: block; }
-.chip { display: inline-flex; align-items: center; gap: .35rem; font-size: 11px; padding: .2rem .6rem; border-radius: 999px;
-  background: var(--sage-soft); color: var(--ink-secondary); border: 1px solid var(--border); font-family: "JetBrains Mono", monospace; }
-.dot { width: 7px; height: 7px; border-radius: 999px; display: inline-block; }
-.table { width: 100%; font-size: 12.5px; border-collapse: separate; border-spacing: 0; }
-.table th { text-align: left; font-weight: 500; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; padding: .55rem .6rem; border-bottom: 1px solid var(--border); }
-.table td { padding: .55rem .6rem; border-bottom: 1px solid var(--border); }
+  padding: .45rem .65rem; font-size: 13px; color: var(--ink); outline: none; font-family: inherit; }
+.input:focus, .select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(var(--primary-rgb),.14); }
+.label { font-size: 12px; color: var(--ink-secondary); font-weight: 500; margin-bottom: .3rem; display: block; }
+.chip { display: inline-flex; align-items: center; gap: .35rem; font-size: 12px; padding: .1rem .5rem; border-radius: 4px;
+  background: var(--surface-secondary); color: var(--ink-secondary); border: 1px solid var(--border); }
+.dot { width: 7px; height: 7px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
+.table { width: 100%; font-size: 13px; border-collapse: separate; border-spacing: 0; }
+.table th { text-align: left; font-weight: 500; color: var(--muted); font-size: 12px; padding: .5rem .6rem; border-bottom: 1px solid var(--border-strong); }
+.table td { padding: .5rem .6rem; border-bottom: 1px solid var(--border); color: var(--ink-secondary); }
 .table tr:hover td { background: var(--sage-soft); }
-.table td { color: var(--ink-secondary); }
-.chip { background: var(--sage-soft); }
 .scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
-.scroll-thin::-webkit-scrollbar-thumb { background: #D6CFC8; border-radius: 8px; }
-.markdown h1 { font-family: "Instrument Serif", serif; font-size: 2.4rem; margin: .2em 0 .5em; }
-.markdown h2 { font-family: "Instrument Serif", serif; font-size: 1.7rem; margin: 1.4em 0 .4em; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #C9CED6; border-radius: 8px; }
+.app-root details > summary { list-style: none; }
+.app-root details > summary::-webkit-details-marker { display: none; }
+.app-root details > summary::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: .6rem; vertical-align: middle;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform .12s ease; }
+.app-root details[open] > summary::before { transform: rotate(45deg); }
+.markdown h1 { font-size: 1.9rem; font-weight: 600; margin: .2em 0 .5em; }
+.markdown h2 { font-size: 1.35rem; font-weight: 600; margin: 1.4em 0 .4em; }
 .markdown h3 { font-weight: 600; margin: 1.2em 0 .3em; }
 .markdown p, .markdown li { line-height: 1.7; color: var(--ink-secondary); font-size: 14px; }
 .markdown ul { list-style: disc; padding-left: 1.4em; } .markdown ol { list-style: decimal; padding-left: 1.4em; }
-.markdown code { font-family: "JetBrains Mono", monospace; font-size: 12px; background: var(--sage-soft); padding: .1em .35em; border-radius: 6px; }
-.markdown pre { background: #111827; color: #F5F7FB; padding: 1rem; border-radius: 14px; overflow-x: auto; }
+.markdown code { font-family: "IBM Plex Mono", monospace; font-size: 12px; background: var(--sage-soft); padding: .1em .35em; border-radius: 4px; }
+.markdown pre { background: #16202C; color: #F1F3F5; padding: 1rem; border-radius: 8px; overflow-x: auto; }
 .markdown pre code { background: none; color: inherit; }
 .markdown table { border-collapse: collapse; font-size: 13px; margin: 1em 0; } .markdown td, .markdown th { border: 1px solid var(--border-strong); padding: .35em .6em; }
+
+/* expandable tools listed one under another, without a box around each */
+.tool-list > details { border: 0; border-top: 1px solid var(--border); border-radius: 0; padding: .9rem 0; }
+.tool-list > details:first-child { border-top: 0; }
+.tool-list > details > summary { font-size: 14px; font-weight: 500; color: var(--ink); }
 
 /* ---------- public landing (cinematic, dark) ---------- */
 .land { background: #04060a; color: #eef1ea; }
@@ -64,17 +72,25 @@ body { margin: 0; font-family: Inter, system-ui, sans-serif; -webkit-font-smooth
 @media (prefers-reduced-motion: reduce) { .reveal { transition: none; opacity: 1; transform: none; filter: none; } }
 
 /* ---------- simulation chrome (dark HUD over 3D) ---------- */
-.hud { background: rgba(255,255,255,.86); color: var(--ink); border: 1px solid rgba(17,24,39,.08); box-shadow: 0 4px 18px rgba(38,34,31,.12); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 12px; }
-.seg { display: inline-flex; background: var(--ivory); border: 1px solid var(--border); border-radius: 999px; padding: 3px; }
-.seg button { padding: .35rem .8rem; border-radius: 999px; font-size: 12px; color: var(--ink-secondary); }
-.seg button.on { background: var(--surface); color: var(--primary-dark); font-weight: 600; box-shadow: 0 1px 3px rgba(38,34,31,.12); }
+.hud { background: rgba(255,255,255,.92); color: var(--ink); border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(22,32,44,.08); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-radius: 8px; }
+.seg { display: inline-flex; background: var(--surface-secondary); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 3px; gap: 2px; }
+.seg button { padding: .35rem .75rem; border-radius: var(--radius-sm); font-size: 13px; color: var(--ink-secondary); }
+.seg button:hover:not(.on) { color: var(--ink); }
+.seg button.on { background: var(--surface); color: var(--ink); font-weight: 500; box-shadow: 0 0 0 1px var(--border-strong); }
 .stage { display: flex; align-items: center; gap: .45rem; font-size: 11.5px; color: var(--muted); white-space: nowrap; }
 .stage .pip { width: 9px; height: 9px; border-radius: 99px; border: 1.5px solid var(--muted); }
 .stage.done { color: var(--ink-secondary); } .stage.done .pip { background: var(--success); border-color: var(--success); }
 .stage.now { color: var(--ink); font-weight: 600; } .stage.now .pip { background: var(--primary); border-color: var(--primary); box-shadow: 0 0 0 4px rgba(var(--primary-rgb),.18); }
 .stage.bad .pip { background: var(--danger); border-color: var(--danger); }
-.kbd { font-family: "JetBrains Mono", monospace; font-size: 10.5px; padding: 1px 6px; border: 1px solid var(--border-strong); border-radius: 6px; color: var(--ink-secondary); }
+.kbd { font-family: inherit; font-size: 10.5px; padding: 1px 6px; border: 1px solid var(--border-strong); border-radius: 6px; color: var(--ink-secondary); }
 .chip.sel { background: var(--primary); color: #fff; border-color: transparent; }
 .table td.nowrap, .table.nowrap td, .table.nowrap th { white-space: nowrap; }
-.sim-card { position: relative; overflow: hidden; display: block; transition: transform .2s ease, box-shadow .2s ease; }
-.sim-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-card); }
+.sim-card { position: relative; overflow: hidden; display: block; transition: border-color .12s ease; }
+.sim-card:hover { border-color: var(--border-strong); }
+
+/* Phones: let grid items shrink, scroll wide tables inside their panel, and keep dropdowns on the screen. */
+@media (max-width: 767px) {
+  .grid > * { min-width: 0; }
+  section.panel { overflow-x: auto; }
+  select.select { max-width: 100%; min-width: 0; }
+}

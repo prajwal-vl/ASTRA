@@ -9,7 +9,7 @@ export function CamSwitch({ modes, value, onChange }: { modes: [CamMode, string]
 }
 
 export function Toggle({ on, onClick, children }: { on: boolean; onClick: () => void; children: ReactNode }) {
-  return <button onClick={onClick} className={`hud px-3 py-1.5 text-[11.5px] ${on ? "text-[var(--primary)]" : "text-[var(--ink-secondary)]"}`}>{on ? "● " : "○ "}{children}</button>;
+  return <button onClick={onClick} className={`hud px-3 py-1.5 text-[11.5px] ${on ? "text-[var(--primary)]" : "text-[var(--ink-secondary)]"}`}>{children}</button>;
 }
 
 export function PhaseTimeline({ phases, current, failed }: { phases: string[]; current?: string; failed?: boolean }) {
@@ -18,7 +18,7 @@ export function PhaseTimeline({ phases, current, failed }: { phases: string[]; c
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
       {phases.map((p, i) => (
         <div key={p} className={`stage ${i < idx ? "done" : ""} ${i === idx ? (failed ? "now bad" : "now") : ""}`}>
-          <span className="pip" />{p}{i < phases.length - 1 && <span className="ml-3 w-6 h-px bg-[var(--border-strong)]" />}
+          <span className="pip" />{p.charAt(0) + p.slice(1).toLowerCase().replace(/_/g, " ")}{i < phases.length - 1 && <span className="ml-3 w-6 h-px bg-[var(--border-strong)]" />}
         </div>))}
     </div>
   );

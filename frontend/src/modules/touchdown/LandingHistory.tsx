@@ -50,7 +50,7 @@ export default function LandingHistory({ onReplay, refreshKey }: { onReplay: (ui
           <td className="pr-3 num">{fmt(r.landing_error_m, 2)} m</td><td className="pr-3 num">{fmt(r.touchdown_vz == null ? null : Math.abs(r.touchdown_vz), 2)} m/s</td>
           <td className="pr-3">{r.diversions ?? 0}</td><td className="pr-3 num">{fmt(r.fuel_used_kg, 0)} kg</td>
           <td className="pr-3 text-[11px] text-ink2">{[r.hover_scans ? "hover-scan" : "", r.sensor_faults?.length ? `drift: ${r.sensor_faults.join(", ")}` : "", r.guard ? "guard flag" : ""].filter(Boolean).join(" · ")}</td>
-          <td className="whitespace-nowrap"><button className="btn btn-ghost !py-1 !px-2 text-[11px]" onClick={() => onReplay(r.run_uid)}>▶ Replay</button>
+          <td className="whitespace-nowrap"><button className="btn btn-ghost !py-1 !px-2 text-[11px]" onClick={() => onReplay(r.run_uid)}>Replay</button>
             <a className="btn btn-ghost !py-1 !px-2 text-[11px] ml-1" href={api.url(`/api/runs/${r.run_uid}/report.pdf`)} target="_blank" rel="noreferrer">Report</a></td></tr>)}</tbody></table></div>}
     </div>
   );

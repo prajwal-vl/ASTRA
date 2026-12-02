@@ -27,7 +27,8 @@ export default function App() {
           <Route index element={<Overview />} />
           <Route path="mission-control" element={<MissionControl />} />
           <Route path="landing" element={<LandingSim />} />
-          <Route path="touchdown" element={<Navigate to="/app/landing?env=mars" replace />} />
+          {/* no env here: the landing page opens the active mission, so a Moon mission stays on the Moon */}
+          <Route path="touchdown" element={<Navigate to="/app/landing" replace />} />
           <Route path="moon" element={<Navigate to="/app/landing?env=moon&type=apollo" replace />} />
           <Route path="rover" element={<Rover />} />
           <Route path="scenarios" element={<ScenarioBuilder />} />

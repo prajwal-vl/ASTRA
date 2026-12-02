@@ -15,7 +15,7 @@ export default function ControllerComparison() {
   const rv = usePoll(() => api.get("/api/results/compare?module=rover"), 5000);
   return (
     <div>
-      <PageHeader eyebrow="Like-for-like only" title="Controller Comparison" />
+      <PageHeader eyebrow="Compare controllers using the same saved missions only." title="Controller comparison" />
       <ErrorNote error={td.error || rv.error} />
       <div className="panel-soft p-4 text-[12.5px] text-ink2 mb-5">
         Touchdown controllers (PID, MPC, PPO) are compared on landing metrics; rover controllers (ASTRA, FSM) on traverse metrics. The two groups solve

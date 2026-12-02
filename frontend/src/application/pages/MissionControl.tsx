@@ -4,6 +4,7 @@ import SimControls from "../../components/SimControls";
 import { ErrorNote, EventTimeline, Field, fmt, PageHeader, Panel, Stat } from "../../components/ui";
 import { usePoll } from "../../hooks/useChannel";
 import { api } from "../../services/api";
+import { confirmReplacePreset } from "../../services/presets";
 import { useSim } from "../../stores/simulation";
 import { FAULTS } from "../../modules/rover/RoverPage";
 
@@ -23,8 +24,9 @@ export default function MissionControl() {
   const apply = async () => {
     setErr(null);
     try {
+      if (mod !== "moon" && !(await confirmReplacePreset(mod))) return;
       if (mod === "moon") await api.post("/api/moon/config", { seed });
-      else if (mod === "touchdown") await api.post("/api/touchdown/config", { seed, controller: ctrl, terrain: { hazard_at_target: scenario === "hazard" } });
+      else if (mod === "touchdown") await api.post("/api/touchdown/config", { seed, controller: ctrl, ppo_guard: ctrl === "ppo" ? "fallback" : "monitor", terrain: { hazard_at_target: scenario === "hazard" } });
       else await api.post("/api/rover/config", { seed, controller: ctrl, terrain, faults: scenario === "nominal" ? [] : [{ fault_type: scenario, start: 20, duration: scenario === "sensor_dropout" ? 45 : null }] });
       ingest(await api.get(`/api/${mod}/telemetry`));
     } catch (e: any) { setErr(e.message); }
@@ -33,7 +35,7 @@ export default function MissionControl() {
   const f = live?.frame;
   return (
     <div>
-      <PageHeader eyebrow="Operations" title="Mission Control">
+      <PageHeader eyebrow="Set up, run and change any mission from one place." title="Mission control">
         <div className="flex rounded-full bg-sage p-1">{(["rover", "moon", "touchdown"] as const).map((m) => (
           <button key={m} onClick={() => setMod(m)} className={`px-4 py-1.5 rounded-full text-[13px] ${mod === m ? "bg-surface shadow-soft" : "text-ink2"}`}>{m === "touchdown" ? "Touchdown" : m === "rover" ? "Rover" : "Moon"}</button>))}</div>
       </PageHeader>
@@ -63,7 +65,7 @@ export default function MissionControl() {
           </Panel>
         </div>
         <div className="space-y-5 min-w-0">
-          <Panel eyebrow="Live telemetry" title={`${mod === "touchdown" ? "Lander" : mod === "rover" ? "Rover" : "Lunar Module"} · ${live?.run_uid ?? "no session"}`} right={<Link className="btn btn-ghost" to={`/app/${mod}`}>Open 3D view →</Link>}>
+          <Panel eyebrow="Live telemetry" title={`${mod === "touchdown" ? "Lander" : mod === "rover" ? "Rover" : "Lunar Module"} · ${live?.run_uid ?? "no session"}`} right={<Link className="btn btn-ghost" to={`/app/${mod}`}>Open the 3D view</Link>}>
             {f ? (mod === "moon" ? <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
               <Stat label="Phase" value={<span className="text-[14px]">{live.phase}</span>} /><Stat label="t" value={fmt(live.t, 1)} unit="s" />
               <Stat label="AGL" value={fmt(f.truth.agl, 1)} unit="m" /><Stat label="vz" value={fmt(f.truth.velocity[2], 2)} unit="m/s" />
