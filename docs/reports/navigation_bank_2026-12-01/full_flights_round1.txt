@@ -1,0 +1,110 @@
+﻿start 23:17:51
+852 missions
+100 done
+200 done
+300 done
+400 done
+500 done
+600 done
+700 done
+800 done
+results 852/852, errors 0
+lander/controller/case                       | ekf land wrong abort fuel0 | bank land wrong abort fuel0 unclear
+insight/pid/clean                            | 6/6 w0 a0 f0         | 6/6 w0 a0 f0 u0
+insight/pid/imu_z                            | 4/6 w6 a0 f0         | 6/6 w0 a0 f0 u6
+insight/pid/radar+                           | 6/6 w0 a0 f0         | 6/6 w0 a0 f0 u0
+insight/pid/radar-                           | 6/6 w0 a0 f0         | 6/6 w0 a0 f0 u1
+insight/pid/radar20_trn30                    | 4/6 w6 a0 f0         | 6/6 w0 a0 f0 u2
+insight/pid/radar_trn_same                   | 0/6 w6 a0 f0         | 6/6 w1 a0 f0 u0
+insight/pid/trn_out                          | 6/6 w0 a0 f0         | 6/6 w0 a0 f0 u0
+insight/pid/trn_x                            | 6/6 w0 a0 f0         | 6/6 w0 a0 f0 u0
+insight/pid/trn_z                            | 6/6 w0 a0 f0         | 6/6 w0 a0 f0 u0
+insight/pid/vel20_radar30                    | 6/6 w4 a0 f0         | 6/6 w0 a0 f0 u1
+insight/pid/vel20_trnx40                     | 6/6 w0 a0 f0         | 5/6 w0 a1 f0 u1
+insight/pid/vel_noise                        | 6/6 w0 a0 f0         | 6/6 w0 a0 f0 u0
+insight/pid/vel_out                          | 6/6 w0 a0 f0         | 6/6 w0 a0 f0 u0
+insight/pid/vel_x                            | 6/6 w0 a0 f0         | 6/6 w0 a0 f0 u1
+insight/pid/vel_z+                           | 6/6 w2 a0 f0         | 6/6 w0 a0 f0 u0
+insight/pid/vel_z-                           | 6/6 w1 a0 f0         | 6/6 w0 a0 f0 u0
+mars/pid/clean                               | 6/6 w0 a0 f0         | 6/6 w0 a0 f0 u0
+mars/pid/imu_z                               | 4/6 w6 a0 f0         | 6/6 w0 a0 f0 u5
+mars/pid/radar+                              | 6/6 w0 a0 f0         | 6/6 w0 a0 f0 u2
+mars/pid/radar-                              | 6/6 w2 a0 f0         | 6/6 w0 a0 f0 u0
+mars/pid/radar20_trn30                       | 0/6 w6 a0 f0         | 4/6 w3 a1 f0 u2
+mars/pid/radar_trn_same                      | 0/6 w6 a0 f0         | 0/6 w6 a3 f3 u3
+mars/pid/trn_out                             | 6/6 w0 a0 f0         | 6/6 w0 a0 f0 u0
+mars/pid/trn_x                               | 6/6 w0 a0 f0         | 6/6 w0 a0 f0 u0
+mars/pid/trn_z                               | 6/6 w0 a0 f0         | 6/6 w0 a0 f0 u0
+mars/pid/vel20_radar30                       | 1/6 w5 a0 f0         | 4/6 w2 a1 f1 u5
+mars/pid/vel20_trnx40                        | 6/6 w0 a0 f0         | 5/6 w0 a2 f1 u2
+mars/pid/vel_noise                           | 6/6 w0 a0 f0         | 6/6 w0 a0 f0 u0
+mars/pid/vel_out                             | 6/6 w0 a0 f0         | 6/6 w0 a0 f0 u0
+mars/pid/vel_x                               | 6/6 w0 a0 f0         | 6/6 w0 a0 f0 u2
+mars/pid/vel_z+                              | 6/6 w1 a0 f0         | 6/6 w0 a0 f0 u0
+mars/pid/vel_z-                              | 6/6 w1 a0 f0         | 6/6 w0 a0 f0 u0
+vikram/pid/cam_x                             | 6/6 w0 a0 f0         | 6/6 w0 a0 f0 u0
+vikram/pid/clean                             | 6/6 w0 a0 f0         | 6/6 w0 a0 f0 u0
+vikram/pid/imu_z                             | 0/6 w6 a0 f0         | 6/6 w0 a0 f0 u0
+vikram/pid/laser+                            | 6/6 w0 a0 f0         | 6/6 w0 a0 f0 u0
+vikram/pid/laser_out_vel                     | 5/6 w1 a0 f0         | 6/6 w0 a0 f0 u0
+vikram/pid/radar+                            | 6/6 w0 a0 f0         | 6/6 w0 a0 f0 u0
+vikram/pid/radar-                            | 6/6 w0 a0 f0         | 6/6 w0 a0 f0 u0
+vikram/pid/radar20_trn30                     | 1/6 w6 a6 f1         | 6/6 w0 a0 f0 u0
+vikram/pid/radar_trn_same                    | 6/6 w0 a0 f0         | 6/6 w0 a0 f0 u0
+vikram/pid/trn_out                           | 6/6 w0 a0 f0         | 6/6 w0 a0 f0 u0
+vikram/pid/trn_x                             | 6/6 w0 a0 f0         | 6/6 w0 a0 f0 u0
+vikram/pid/trn_z                             | 6/6 w0 a0 f0         | 6/6 w0 a0 f0 u0
+vikram/pid/vel20_radar30                     | 1/6 w6 a6 f0         | 6/6 w0 a0 f0 u1
+vikram/pid/vel20_trnx40                      | 0/6 w0 a2 f1         | 6/6 w0 a0 f0 u0
+vikram/pid/vel_noise                         | 4/6 w0 a1 f0         | 6/6 w0 a0 f0 u0
+vikram/pid/vel_out                           | 6/6 w0 a0 f0         | 6/6 w0 a0 f0 u0
+vikram/pid/vel_radar_laser_spread            | 5/6 w2 a2 f0         | 6/6 w0 a0 f0 u0
+vikram/pid/vel_x                             | 3/6 w0 a1 f0         | 6/6 w0 a0 f0 u0
+vikram/pid/vel_x_cam_out                     | 3/6 w0 a1 f0         | 6/6 w0 a0 f0 u0
+vikram/pid/vel_z+                            | 4/6 w1 a0 f0         | 6/6 w0 a0 f0 u0
+vikram/pid/vel_z-                            | 3/6 w1 a1 f0         | 6/6 w0 a0 f0 u0
+vikram_nolaser/pid/cam_x                     | 6/6 w0 a0 f0         | 6/6 w0 a0 f0 u0
+vikram_nolaser/pid/clean                     | 6/6 w0 a0 f0         | 6/6 w0 a0 f0 u0
+vikram_nolaser/pid/imu_z                     | 0/6 w6 a0 f0         | 6/6 w0 a0 f0 u0
+vikram_nolaser/pid/radar+                    | 6/6 w0 a0 f0         | 6/6 w0 a0 f0 u1
+vikram_nolaser/pid/radar-                    | 6/6 w1 a1 f0         | 6/6 w0 a0 f0 u0
+vikram_nolaser/pid/radar20_trn30             | 1/6 w6 a4 f0         | 5/6 w1 a0 f0 u2
+vikram_nolaser/pid/radar_trn_same            | 1/6 w6 a5 f0         | 1/6 w5 a0 f0 u4
+vikram_nolaser/pid/trn_out                   | 6/6 w0 a0 f0         | 6/6 w0 a0 f0 u0
+vikram_nolaser/pid/trn_x                     | 6/6 w0 a0 f0         | 6/6 w0 a0 f0 u0
+vikram_nolaser/pid/trn_z                     | 6/6 w0 a0 f0         | 6/6 w0 a0 f0 u0
+vikram_nolaser/pid/vel20_radar30             | 3/6 w3 a3 f0         | 5/6 w1 a0 f0 u6
+vikram_nolaser/pid/vel20_trnx40              | 0/6 w0 a1 f1         | 6/6 w0 a0 f0 u0
+vikram_nolaser/pid/vel_noise                 | 4/6 w0 a0 f0         | 6/6 w0 a0 f0 u0
+vikram_nolaser/pid/vel_out                   | 6/6 w0 a0 f0         | 6/6 w0 a0 f0 u0
+vikram_nolaser/pid/vel_x                     | 4/6 w0 a1 f0         | 6/6 w0 a0 f0 u0
+vikram_nolaser/pid/vel_x_cam_out             | 4/6 w0 a1 f0         | 6/6 w0 a0 f0 u0
+vikram_nolaser/pid/vel_z+                    | 5/6 w3 a1 f0         | 6/6 w0 a0 f0 u0
+vikram_nolaser/pid/vel_z-                    | 5/6 w1 a1 f0         | 6/6 w0 a0 f0 u0
+ekf landed 327 of 426 | wrong 101 | abort 38 | out of fuel 3 | slowest wall s 165.1
+bank landed 407 of 426 | wrong 19 | abort 8 | out of fuel 5 | slowest wall s 152.3
+--- every bank mission that didn't land, or isolated a working sensor (* = the old filter landed it)
+* vikram_nolaser pid vel20_radar30 1106 crash ['vertical_speed_ok'] vz -4.73 vh 0.18 tilt 1.2 fuel 84.5 err 74.54 div 0  iso [['velocimeter', 27.0], ['position', 175.5]] WRONG [['position', 175.5]]
+  vikram_nolaser pid radar20_trn30 1104 crash ['vertical_speed_ok', 'tilt_ok'] vz -8.4 vh 0.33 tilt 10.9 fuel 88.9 err 77.2 div 0  iso [['velocimeter', 40.5]] WRONG [['velocimeter', 40.5]]
+  vikram_nolaser pid radar_trn_same 1101 crash ['vertical_speed_ok', 'horizontal_speed_ok', 'tilt_ok'] vz -8.61 vh 0.91 tilt 20.8 fuel 87.1 err 78.42 div 0  iso [['velocimeter', 37.5], ['position', 85.5]] WRONG [['velocimeter', 37.5]]
+  vikram_nolaser pid radar_trn_same 1102 crash ['vertical_speed_ok', 'tilt_ok'] vz -10.31 vh 0.3 tilt 34.7 fuel 92.4 err 118.29 div 0  iso [['velocimeter', 38.0], ['altimeter', 61.0]] WRONG [['velocimeter', 38.0]]
+  vikram_nolaser pid radar_trn_same 1103 crash ['vertical_speed_ok', 'tilt_ok'] vz -10.17 vh 0.07 tilt 27.3 fuel 90.4 err 121.28 div 0  iso [['velocimeter', 35.0], ['altimeter', 63.5]] WRONG [['velocimeter', 35.0]]
+* vikram_nolaser pid radar_trn_same 1104 crash ['vertical_speed_ok'] vz -8.29 vh 0.28 tilt 3.5 fuel 89.3 err 77.0 div 0  iso [['velocimeter', 34.0], ['position', 45.5]] WRONG [['velocimeter', 34.0]]
+  vikram_nolaser pid radar_trn_same 1105 crash ['vertical_speed_ok', 'tilt_ok'] vz -10.43 vh 0.28 tilt 40.1 fuel 92.3 err 117.26 div 0  iso [['velocimeter', 39.0], ['altimeter', 63.0]] WRONG [['velocimeter', 39.0]]
+  insight pid radar_trn_same 1105 landed [] vz -2.33 vh 0.29 tilt 7.2 fuel 26.4 err 24.04 div 0  iso [['velocimeter', 36.5]] WRONG [['velocimeter', 36.5]]
+* insight pid vel20_trnx40 1105 crash ['horizontal_speed_ok'] vz -0.58 vh 1.98 tilt 1.2 fuel 2.8 err 57.58 div 0 abort iso [['velocimeter', 29.0], ['position', 62.0]]  
+  mars pid vel20_radar30 1102 crash ['horizontal_speed_ok'] vz -0.86 vh 5.02 tilt 4.9 fuel 150.7 err 67.11 div 1  iso [['velocimeter', 26.5], ['position', 97.5]] WRONG [['position', 97.5]]
+  mars pid radar20_trn30 1102 crash ['vertical_speed_ok'] vz -3.61 vh 0.28 tilt 0.2 fuel 199.6 err 33.61 div 0  iso [['velocimeter', 45.0]] WRONG [['velocimeter', 45.0]]
+  mars pid radar20_trn30 1104 crash ['vertical_speed_ok'] vz -3.61 vh 0.18 tilt 1.0 fuel 200.5 err 32.94 div 0  iso [['velocimeter', 39.0]] WRONG [['velocimeter', 39.0]]
+  mars pid radar20_trn30 1103 landed [] vz -0.27 vh 0.95 tilt 6.9 fuel 158.5 err 79.76 div 3 abort iso [['velocimeter', 42.5]] WRONG [['velocimeter', 42.5]]
+  mars pid radar_trn_same 1101 crash ['vertical_speed_ok'] vz -6.06 vh 0.28 tilt 0.3 fuel 209.2 err 51.73 div 0  iso [['velocimeter', 37.0], ['altimeter', 63.0]] WRONG [['velocimeter', 37.0]]
+  mars pid radar_trn_same 1103 crash ['vertical_speed_ok'] vz -6.35 vh 0.4 tilt 0.4 fuel 189.7 err 57.76 div 1  iso [['velocimeter', 34.5], ['altimeter', 63.0]] WRONG [['velocimeter', 34.5]]
+  mars pid vel20_radar30 1104 crash ['vertical_speed_ok', 'horizontal_speed_ok'] vz -9.62 vh 2.63 tilt 0.4 fuel 0.0 err 208.31 div 9 abort iso [['velocimeter', 27.0], ['position', 54.0]] WRONG [['position', 54.0]]
+  mars pid radar_trn_same 1105 crash ['vertical_speed_ok'] vz -5.76 vh 0.18 tilt 0.5 fuel 211.3 err 49.47 div 0  iso [['velocimeter', 37.0], ['altimeter', 60.0]] WRONG [['velocimeter', 37.0]]
+  mars pid radar_trn_same 1102 crash ['vertical_speed_ok', 'horizontal_speed_ok'] vz -7.47 vh 2.72 tilt 0.3 fuel 0.0 err 246.12 div 6 abort iso [['velocimeter', 34.0], ['position', 88.5]] WRONG [['velocimeter', 34.0]]
+* mars pid vel20_trnx40 1105 crash ['vertical_speed_ok'] vz -24.36 vh 0.89 tilt 0.4 fuel 0.0 err 75.07 div 8 abort iso [['velocimeter', 31.0], ['position', 63.0]]  
+  mars pid radar_trn_same 1104 crash ['vertical_speed_ok', 'horizontal_speed_ok'] vz -5.86 vh 3.12 tilt 0.4 fuel 0.0 err 246.03 div 12 abort iso [['velocimeter', 33.5], ['position', 103.0]] WRONG [['velocimeter', 33.5]]
+  mars pid radar_trn_same 1106 crash ['vertical_speed_ok', 'horizontal_speed_ok'] vz -9.63 vh 4.08 tilt 0.5 fuel 0.0 err 351.0 div 10 abort iso [['velocimeter', 39.0], ['position', 82.0]] WRONG [['velocimeter', 39.0]]
+exit 0 end 00:17:36
+
+[exited with code 0]

@@ -1,0 +1,106 @@
+﻿start 02:12:58
+192 missions
+results 192/192, errors 0
+lander/controller/case                       | ekf land wrong abort fuel0 | bank land wrong abort fuel0 unclear
+insight/pid/radar20_trn30                    | 0/0 w0 a0 f0         | 12/12 w0 a1 f0 u2
+insight/pid/radar_trn_same                   | 0/0 w0 a0 f0         | 12/12 w0 a1 f0 u2
+insight/pid/vel20_radar30                    | 0/0 w0 a0 f0         | 12/12 w0 a0 f0 u2
+insight/pid/vel20_trnx40                     | 0/0 w0 a0 f0         | 11/12 w0 a1 f0 u1
+mars/pid/radar20_trn30                       | 0/0 w0 a0 f0         | 12/12 w0 a0 f0 u6
+mars/pid/radar_trn_same                      | 0/0 w0 a0 f0         | 12/12 w0 a0 f0 u12
+mars/pid/vel20_radar30                       | 0/0 w0 a0 f0         | 12/12 w0 a0 f0 u12
+mars/pid/vel20_trnx40                        | 0/0 w0 a0 f0         | 12/12 w0 a1 f0 u2
+vikram/pid/radar20_trn30                     | 0/0 w0 a0 f0         | 12/12 w0 a0 f0 u0
+vikram/pid/radar_trn_same                    | 0/0 w0 a0 f0         | 12/12 w0 a0 f0 u0
+vikram/pid/vel20_radar30                     | 0/0 w0 a0 f0         | 12/12 w0 a0 f0 u7
+vikram/pid/vel20_trnx40                      | 0/0 w0 a0 f0         | 12/12 w0 a0 f0 u1
+vikram_nolaser/pid/radar20_trn30             | 0/0 w0 a0 f0         | 12/12 w0 a0 f0 u4
+vikram_nolaser/pid/radar_trn_same            | 0/0 w0 a0 f0         | 12/12 w0 a0 f0 u8
+vikram_nolaser/pid/vel20_radar30             | 0/0 w0 a0 f0         | 12/12 w0 a0 f0 u12
+vikram_nolaser/pid/vel20_trnx40              | 0/0 w0 a0 f0         | 12/12 w0 a0 f0 u0
+ekf landed 0 of 0 | wrong 0 | abort 0 | out of fuel 0 | slowest wall s 0
+bank landed 191 of 192 | wrong 0 | abort 4 | out of fuel 0 | slowest wall s 84.8
+--- every bank mission that didn't land, or isolated a working sensor (* = the old filter landed it)
+  insight pid vel20_trnx40 1110 crash ['horizontal_speed_ok'] vz -0.6 vh 1.31 tilt 1.1 fuel 14.8 err 27.53 div 1  iso [['velocimeter', 32.0]]  
+568 missions
+results 568/568, errors 0
+lander/controller/case                       | ekf land wrong abort fuel0 | bank land wrong abort fuel0 unclear
+insight/pid/clean                            | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+insight/pid/imu_z                            | 4/4 w4 a0 f0         | 4/4 w0 a0 f0 u4
+insight/pid/radar+                           | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u1
+insight/pid/radar-                           | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u1
+insight/pid/radar20_trn30                    | 3/4 w4 a0 f0         | 4/4 w0 a0 f0 u2
+insight/pid/radar_trn_same                   | 0/4 w4 a0 f0         | 4/4 w0 a0 f0 u2
+insight/pid/trn_out                          | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+insight/pid/trn_x                            | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+insight/pid/trn_z                            | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+insight/pid/vel20_radar30                    | 4/4 w3 a0 f0         | 4/4 w0 a0 f0 u1
+insight/pid/vel20_trnx40                     | 2/4 w0 a0 f0         | 2/4 w0 a0 f0 u2
+insight/pid/vel_noise                        | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+insight/pid/vel_out                          | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+insight/pid/vel_x                            | 3/4 w0 a1 f0         | 4/4 w0 a0 f0 u2
+insight/pid/vel_z+                           | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+insight/pid/vel_z-                           | 4/4 w1 a0 f0         | 4/4 w0 a0 f0 u0
+mars/pid/clean                               | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+mars/pid/imu_z                               | 3/4 w4 a0 f0         | 4/4 w0 a0 f0 u4
+mars/pid/radar+                              | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u3
+mars/pid/radar-                              | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+mars/pid/radar20_trn30                       | 0/4 w4 a0 f0         | 4/4 w0 a0 f0 u3
+mars/pid/radar_trn_same                      | 0/4 w4 a0 f0         | 4/4 w0 a0 f0 u4
+mars/pid/trn_out                             | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+mars/pid/trn_x                               | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+mars/pid/trn_z                               | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+mars/pid/vel20_radar30                       | 1/4 w3 a0 f0         | 4/4 w0 a0 f0 u3
+mars/pid/vel20_trnx40                        | 3/4 w0 a0 f0         | 4/4 w0 a0 f0 u3
+mars/pid/vel_noise                           | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+mars/pid/vel_out                             | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+mars/pid/vel_x                               | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u3
+mars/pid/vel_z+                              | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+mars/pid/vel_z-                              | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+vikram/pid/cam_x                             | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+vikram/pid/clean                             | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+vikram/pid/imu_z                             | 0/4 w4 a0 f0         | 4/4 w0 a0 f0 u0
+vikram/pid/laser+                            | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+vikram/pid/laser_out_vel                     | 3/4 w1 a0 f0         | 4/4 w0 a0 f0 u0
+vikram/pid/radar+                            | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+vikram/pid/radar-                            | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+vikram/pid/radar20_trn30                     | 0/4 w4 a3 f3         | 4/4 w0 a0 f0 u0
+vikram/pid/radar_trn_same                    | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+vikram/pid/trn_out                           | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+vikram/pid/trn_x                             | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+vikram/pid/trn_z                             | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+vikram/pid/vel20_radar30                     | 0/4 w4 a4 f0         | 4/4 w0 a0 f0 u2
+vikram/pid/vel20_trnx40                      | 0/4 w0 a3 f1         | 4/4 w0 a0 f0 u0
+vikram/pid/vel_noise                         | 3/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+vikram/pid/vel_out                           | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+vikram/pid/vel_radar_laser_spread            | 3/4 w1 a1 f0         | 4/4 w0 a0 f0 u2
+vikram/pid/vel_x                             | 2/4 w1 a1 f0         | 4/4 w0 a0 f0 u0
+vikram/pid/vel_x_cam_out                     | 2/4 w1 a1 f0         | 4/4 w0 a0 f0 u0
+vikram/pid/vel_z+                            | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+vikram/pid/vel_z-                            | 4/4 w1 a0 f1         | 4/4 w0 a0 f0 u0
+vikram_nolaser/pid/cam_x                     | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+vikram_nolaser/pid/clean                     | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+vikram_nolaser/pid/imu_z                     | 0/4 w4 a0 f0         | 4/4 w0 a0 f0 u3
+vikram_nolaser/pid/radar+                    | 4/4 w1 a0 f0         | 4/4 w0 a0 f0 u0
+vikram_nolaser/pid/radar-                    | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u1
+vikram_nolaser/pid/radar20_trn30             | 0/4 w4 a1 f0         | 4/4 w0 a0 f0 u3
+vikram_nolaser/pid/radar_trn_same            | 1/4 w4 a3 f0         | 4/4 w0 a0 f0 u3
+vikram_nolaser/pid/trn_out                   | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+vikram_nolaser/pid/trn_x                     | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+vikram_nolaser/pid/trn_z                     | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+vikram_nolaser/pid/vel20_radar30             | 1/4 w3 a2 f0         | 4/4 w0 a0 f0 u4
+vikram_nolaser/pid/vel20_trnx40              | 0/4 w0 a3 f1         | 4/4 w0 a0 f0 u0
+vikram_nolaser/pid/vel_noise                 | 3/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+vikram_nolaser/pid/vel_out                   | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+vikram_nolaser/pid/vel_x                     | 2/4 w0 a1 f0         | 4/4 w0 a0 f0 u0
+vikram_nolaser/pid/vel_x_cam_out             | 2/4 w0 a1 f0         | 4/4 w0 a0 f0 u0
+vikram_nolaser/pid/vel_z+                    | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+vikram_nolaser/pid/vel_z-                    | 4/4 w0 a0 f0         | 4/4 w0 a0 f0 u0
+ekf landed 217 of 284 | wrong 64 | abort 25 | out of fuel 6 | slowest wall s 173.3
+bank landed 282 of 284 | wrong 0 | abort 0 | out of fuel 0 | slowest wall s 98.8
+--- every bank mission that didn't land, or isolated a working sensor (* = the old filter landed it)
+  insight pid vel20_trnx40 1119 crash ['horizontal_speed_ok'] vz -0.69 vh 1.25 tilt 0.9 fuel 14.9 err 29.19 div 0  iso [['velocimeter', 32.0]]  
+  insight pid vel20_trnx40 1121 crash ['horizontal_speed_ok'] vz -0.6 vh 1.41 tilt 1.4 fuel 15.1 err 26.81 div 0  iso [['velocimeter', 32.5]]  
+exit 0 end 03:02:52
+
+[exited with code 0]

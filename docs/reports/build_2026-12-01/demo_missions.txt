@@ -1,0 +1,8 @@
+﻿backend accepts the moon example file
+backend accepts the mars example file
+{"mission": "Normal landing", "warning": "no_problem_found", "outcome": "landed", "abort": false, "site_changes": 0, "error_m": 0.51, "fuel_kg": 70.0, "time_s": 205.25, "isolated": {}, "failed_checks": []}
+{"mission": "Radar fault", "warning": "no_problem_found", "outcome": "landed", "abort": false, "site_changes": 1, "error_m": 0.4, "fuel_kg": 38.4, "time_s": 267.79, "isolated": {"altimeter": 24.3}, "failed_checks": []}
+{"mission": "Late hazard at 120 m", "warning": "no_problem_found", "outcome": "landed", "abort": false, "site_changes": 1, "error_m": 0.57, "fuel_kg": 62.4, "time_s": 214.44, "isolated": {}, "failed_checks": []}
+{"mission": "Late hazard at 60 m", "warning": "no_problem_found", "outcome": "landed", "abort": false, "site_changes": 1, "error_m": 1.23, "fuel_kg": 63.5, "time_s": 213.0, "isolated": {}, "failed_checks": []}
+{"mission": "Impossible start", "warning": "impossible", "outcome": "crash", "abort": false, "site_changes": 0, "error_m": 1.08, "fuel_kg": 174.1, "time_s": 23.41, "isolated": {}, "failed_checks": ["vertical_speed_ok"]}
+{"mission": "Example lander (imported)", "warning": "no_problem_found", "outcome": "landed", "abort": false, "site_changes": 0, "error_m": 0.57, "fuel_kg": 69.1, "time_s": 206.42, "isolated": {}, "failed_checks": []}

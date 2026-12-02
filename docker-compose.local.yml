@@ -1,0 +1,32 @@
+# Local-only settings for running the ASTRA backend on this computer.
+# Use with the main file:
+#   docker compose -f docker-compose.yml -f docker-compose.local.yml up -d db api
+#
+# - The API is only reachable from this computer (it has no login).
+# - The database is only reachable by ASTRA's own containers.
+# - Python code is read directly from this folder (read-only). After a backend change, run: docker compose -f
+#   docker-compose.yml -f docker-compose.local.yml restart api   (no rebuild unless packages change)
+# - Saved studies are read-only. The Evidence page reads /data and the value calculator reads /app/data.
+name: astra-local
+services:
+  db:
+    restart: unless-stopped
+    ports: !reset []
+  api:
+    restart: unless-stopped
+    ports: !override
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./backend:/app/backend:ro
+      - ./simulation:/app/simulation:ro
+      - ./autonomy:/app/autonomy:ro
+      - ./shared:/app/shared:ro
+      - ./experiments:/app/experiments:ro
+      - ./data/sensor_drift_dataset:/data/sensor_drift_dataset:ro
+      - ./data/domain_shift:/data/domain_shift:ro
+      - ./data/sensor_drift_dataset:/app/data/sensor_drift_dataset:ro
+      - ./data/domain_shift:/app/data/domain_shift:ro
+  web:
+    restart: unless-stopped
+    ports: !override
+      - "127.0.0.1:5173:80"

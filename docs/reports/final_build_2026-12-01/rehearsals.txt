@@ -1,0 +1,31 @@
+﻿run 1  PASS  Lander import: warning=no_problem_found, saved, set up and deleted=True
+run 1  PASS  Impossible start: warning=impossible, best-case impact=34.8 m/s
+run 1  PASS  Radar fault: landed, isolated=['altimeter'], error=0.40 m, fuel=38.4 kg
+run 1  PASS  Saved report card: 5/6 passed; shows failures: ['Velocimeter drift']
+run 1  PASS  AI guard: landed, guard=handed control to PID, error=0.69 m
+run 1 took 40 s
+run 2  PASS  Lander import: warning=no_problem_found, saved, set up and deleted=True
+run 2  PASS  Impossible start: warning=impossible, best-case impact=34.8 m/s
+run 2  PASS  Radar fault: landed, isolated=['altimeter'], error=0.40 m, fuel=38.4 kg
+run 2  PASS  Saved report card: 5/6 passed; shows failures: ['Velocimeter drift']
+run 2  PASS  AI guard: landed, guard=handed control to PID, error=0.69 m
+run 2 took 41 s
+run 3  PASS  Lander import: warning=no_problem_found, saved, set up and deleted=True
+run 3  PASS  Impossible start: warning=impossible, best-case impact=34.8 m/s
+run 3  PASS  Radar fault: landed, isolated=['altimeter'], error=0.40 m, fuel=38.4 kg
+run 3  PASS  Saved report card: 5/6 passed; shows failures: ['Velocimeter drift']
+run 3  PASS  AI guard: landed, guard=handed control to PID, error=0.69 m
+run 3 took 41 s
+run 4  PASS  Lander import: warning=no_problem_found, saved, set up and deleted=True
+run 4  PASS  Impossible start: warning=impossible, best-case impact=34.8 m/s
+run 4  PASS  Radar fault: landed, isolated=['altimeter'], error=0.40 m, fuel=38.4 kg
+run 4  PASS  Saved report card: 5/6 passed; shows failures: ['Velocimeter drift']
+run 4  PASS  AI guard: landed, guard=handed control to PID, error=0.69 m
+run 4 took 41 s
+run 5  PASS  Lander import: warning=no_problem_found, saved, set up and deleted=True
+run 5  PASS  Impossible start: warning=impossible, best-case impact=34.8 m/s
+run 5  PASS  Radar fault: landed, isolated=['altimeter'], error=0.40 m, fuel=38.4 kg
+run 5  PASS  Saved report card: 5/6 passed; shows failures: ['Velocimeter drift']
+run 5  PASS  AI guard: landed, guard=handed control to PID, error=0.69 m
+run 5 took 41 s
+RESULT: 25/25 steps passed. All 5 rehearsals passed.

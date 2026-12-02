@@ -1,0 +1,87 @@
+﻿case                           n | wrong | missed | mean delay (max) for each sensor | worst |z err| |vel err| | end: h, vh, vz (worst)
+radar +                        12 | 0 | 0 (unclear 0) | altimeter 3.1 (4.5) | 0.8 0.07 | 0.8 0.04 0.05
+radar -                        12 | 0 | 0 (unclear 0) | altimeter 3.2 (3.5) | 0.8 0.07 | 0.8 0.04 0.05
+laser +                        12 | 0 | 0 (unclear 0) | altimeter 3.0 (4.0) | 0.8 0.07 | 0.8 0.04 0.05
+laser -                        12 | 0 | 0 (unclear 0) | altimeter 3.0 (3.5) | 0.8 0.07 | 0.8 0.04 0.05
+trn +                          12 | 0 | 0 (unclear 0) | position 21.4 (24.0) | 0.8 0.07 | 3.1 0.04 0.05
+trn -                          12 | 0 | 0 (unclear 0) | position 21.7 (24.5) | 0.8 0.07 | 3.1 0.04 0.05
+velo +                         12 | 0 | 0 (unclear 0) | velocimet 10.9 (13.0) | 2.4 0.39 | 1.0 0.06 0.04
+velo -                         12 | 0 | 0 (unclear 0) | velocimet 11.6 (13.5) | 3.2 0.65 | 1.0 0.06 0.04
+cam +                          12 | 0 | 0 (unclear 0) | velocity_ 13.3 (15.5) | 0.8 0.50 | 0.8 0.03 0.05
+cam -                          12 | 0 | 0 (unclear 0) | velocity_ 13.0 (15.5) | 0.8 0.49 | 0.8 0.03 0.05
+velo axis 0                    12 | 0 | 0 (unclear 0) | velocimet 9.8 (13.5) | 1.2 0.50 | 1.0 0.06 0.04
+trn axis 0                     12 | 0 | 0 (unclear 0) | position 18.8 (22.0) | 0.8 0.07 | 3.1 0.04 0.05
+velo axis 1                    12 | 0 | 0 (unclear 0) | velocimet 10.0 (12.0) | 1.2 0.53 | 1.0 0.06 0.04
+trn axis 1                     12 | 0 | 0 (unclear 0) | position 18.2 (21.0) | 0.8 0.07 | 3.1 0.04 0.05
+velo20+radar20                 12 | 0 | 0 (unclear 0) | velocimet 9.4 (12.5), altimeter 3.6 (6.0) | 2.4 0.39 | 1.0 0.06 0.04
+velo20+radar25                 12 | 0 | 0 (unclear 0) | velocimet 9.3 (10.0), altimeter 4.3 (5.0) | 2.2 0.34 | 1.0 0.06 0.04
+velo20+radar30                 12 | 0 | 0 (unclear 0) | velocimet 10.9 (12.5), altimeter 2.5 (3.5) | 2.4 0.39 | 1.0 0.06 0.04
+velo20+radar45                 12 | 0 | 0 (unclear 0) | velocimet 10.9 (13.0), altimeter 2.2 (2.5) | 2.4 0.39 | 1.0 0.06 0.04
+velo20+radar80                 12 | 0 | 0 (unclear 0) | velocimet 10.9 (13.0), altimeter 2.0 (2.0) | 2.4 0.39 | 1.0 0.06 0.04
+velo20+laser20                 12 | 0 | 0 (unclear 0) | velocimet 9.4 (12.0), altimeter 3.5 (6.0) | 2.6 0.39 | 1.0 0.06 0.05
+velo20+laser25                 12 | 0 | 0 (unclear 0) | velocimet 9.0 (10.0), altimeter 4.0 (5.0) | 2.4 0.36 | 1.0 0.06 0.05
+velo20+laser30                 12 | 0 | 0 (unclear 0) | velocimet 11.4 (12.5), altimeter 2.2 (2.5) | 3.0 0.46 | 1.0 0.06 0.05
+velo20+laser45                 12 | 0 | 0 (unclear 0) | velocimet 10.9 (13.0), altimeter 2.0 (2.5) | 2.4 0.39 | 1.0 0.06 0.05
+velo20+laser80                 12 | 0 | 0 (unclear 0) | velocimet 10.9 (13.0), altimeter 1.9 (2.0) | 2.4 0.39 | 1.0 0.06 0.05
+velo20+trn20                   12 | 0 | 0 (unclear 0) | velocimet 12.7 (15.0), position 21.5 (24.5) | 2.5 0.39 | 4.8 0.06 0.04
+velo20+trn25                   12 | 0 | 0 (unclear 0) | velocimet 11.0 (13.5), position 22.0 (25.0) | 2.4 0.39 | 4.8 0.06 0.04
+velo20+trn30                   12 | 0 | 0 (unclear 0) | velocimet 10.9 (13.0), position 22.2 (26.0) | 2.4 0.39 | 4.8 0.06 0.04
+velo20+trn45                   12 | 0 | 0 (unclear 0) | velocimet 10.9 (13.0), position 20.8 (24.0) | 2.4 0.39 | 4.8 0.06 0.05
+velo20+trn80                   12 | 0 | 0 (unclear 0) | velocimet 10.9 (13.0), position 22.4 (24.5) | 2.4 0.39 | 3.7 0.06 0.05
+radar20+laser40                12 | 0 | 0 (unclear 0) | altimeter 3.1 (4.5), altimeter 3.8 (4.5) | 1.0 0.07 | 0.8 0.04 0.05
+radar20+trn40                  12 | 0 | 0 (unclear 0) | altimeter 3.1 (4.5), position 21.3 (23.5) | 0.8 0.07 | 3.1 0.04 0.05
+no laser: radar                12 | 0 | 0 (unclear 0) | altimeter 4.5 (5.0) | 1.2 0.07 | 0.8 0.04 0.05
+no laser: trn                  12 | 0 | 0 (unclear 0) | position 21.4 (24.0) | 0.8 0.07 | 3.1 0.04 0.05
+no laser: velo                 12 | 0 | 0 (unclear 0) | velocimet 10.5 (12.0) | 2.4 0.39 | 1.0 0.06 0.05
+no laser: velo20+radar30       12 | 0 | 0 (unclear 3) | velocimet 14.5 (23.5), altimeter 7.4 (13.5) | 6.4 0.39 | 1.0 0.06 0.31
+no laser: velo20+radar45       12 | 0 | 0 (unclear 0) | velocimet 10.5 (12.0), altimeter 3.4 (4.5) | 6.4 0.39 | 1.0 0.06 0.31
+no laser: velo20+radar80       12 | 0 | 0 (unclear 0) | velocimet 10.5 (12.0), altimeter 2.4 (2.5) | 5.1 0.39 | 1.0 0.06 0.31
+no laser: velo20+trn30         12 | 0 | 4 (unclear 8) | velocimet 10.5 (12.0), position 46.2 (96.5) | 2.4 0.39 | 4.8 0.06 0.05
+no laser: velo20+trn45         12 | 0 | 3 (unclear 4) | velocimet 10.5 (12.0), position 26.1 (59.0) | 2.4 0.39 | 4.8 0.06 0.05
+no laser: velo20+trn80         12 | 0 | 1 (unclear 2) | velocimet 10.5 (12.0), position 26.0 (34.5) | 2.4 0.39 | 3.7 0.06 0.05
+velo20+laser off45+radar80     12 | 0 | 0 (unclear 0) | velocimet 10.9 (13.0), altimeter 2.4 (2.5) | 5.1 0.39 | 1.0 0.06 0.31
+velo20+laser off45+trn80       12 | 0 | 1 (unclear 2) | velocimet 10.9 (13.0), position 26.1 (34.5) | 2.4 0.39 | 3.7 0.06 0.05
+cam axis 0                     12 | 0 | 0 (unclear 0) | velocity_ 13.3 (15.5) | 0.8 0.50 | 0.8 0.03 0.05
+cam20+velo45                   12 | 0 | 0 (unclear 0) | velocity_ 13.3 (15.5), velocimet 8.8 (10.0) | 1.9 0.50 | 2.0 0.15 0.04
+cam20+trn45                    12 | 0 | 0 (unclear 0) | velocity_ 13.3 (15.5), position 20.3 (24.0) | 0.8 0.50 | 3.1 0.04 0.05
+slow velo x0.5                 12 | 0 | 0 (unclear 0) | velocimet 19.6 (22.0) | 4.7 0.48 | 1.0 0.06 0.04
+slow velo x0.25                12 | 0 | 0 (unclear 0) | velocimet 28.8 (31.5) | 4.6 0.32 | 1.0 0.06 0.04
+slow radar x0.5                12 | 0 | 0 (unclear 0) | altimeter 5.6 (8.5) | 0.8 0.07 | 0.8 0.04 0.05
+slow radar x0.2                12 | 0 | 0 (unclear 4) | altimeter 14.7 (20.0) | 0.8 0.07 | 0.8 0.04 0.05
+slow trn x0.5                  12 | 0 | 0 (unclear 0) | position 34.3 (38.0) | 0.8 0.07 | 3.1 0.04 0.05
+noise x4 radar                 12 | 0 | 0 (unclear 0) |  | 0.8 0.07 | 0.8 0.04 0.05
+noise x4 laser                 12 | 0 | 0 (unclear 0) |  | 0.8 0.07 | 0.8 0.04 0.04
+noise x4 trn                   12 | 0 | 0 (unclear 0) |  | 0.8 0.07 | 3.1 0.04 0.05
+noise x4 velo                  12 | 0 | 0 (unclear 0) |  | 1.6 0.13 | 0.8 0.06 0.04
+noise x4 cam                   12 | 0 | 0 (unclear 0) |  | 0.8 0.08 | 0.7 0.03 0.05
+off radar                      12 | 0 | 0 (unclear 0) |  | 0.8 0.07 | 0.8 0.04 0.05
+off laser                      12 | 0 | 0 (unclear 0) |  | 0.8 0.07 | 0.8 0.04 0.05
+off trn                        12 | 0 | 0 (unclear 0) |  | 0.8 0.07 | 1.9 0.04 0.05
+off velo                       12 | 0 | 0 (unclear 0) |  | 1.0 0.13 | 1.0 0.06 0.04
+off cam                        12 | 0 | 0 (unclear 0) |  | 0.8 0.07 | 0.8 0.03 0.05
+off trn45+velo60               12 | 0 | 0 (unclear 0) | velocimet 7.3 (8.0) | 1.3 0.18 | 4.7 0.06 0.05
+velo20+trn45+cam80             12 | 0 | 0 (unclear 0) | velocimet 10.9 (13.0), position 20.8 (24.0), velocity_ 15.9 (18.0) | 5.5 1.64 | 159.2 1.70 0.06
+late start velo120+radar140    12 | 0 | 0 (unclear 0) | velocimet 7.6 (8.5), altimeter 2.1 (2.5) | 1.3 0.22 | 0.9 0.06 0.04
+imu drift 0.02 axis 2          12 | 0 | 0 (unclear 0) | imu_accel 12.2 (13.0) | 0.8 0.49 | 0.8 0.18 0.38
+imu drift 0.02 axis 0          12 | 0 | 0 (unclear 0) | imu_accel 15.9 (17.5) | 0.8 0.38 | 0.7 0.23 0.14
+imu drift 0.005 axis 2         12 | 0 | 0 (unclear 0) | imu_accel 21.5 (23.5) | 0.8 0.28 | 0.8 0.18 0.20
+imu drift 0.005 axis 0         12 | 0 | 0 (unclear 12) | imu_accel 29.8 (34.5) | 0.9 1.78 | 0.7 0.15 0.14
+no laser: imu drift            12 | 0 | 0 (unclear 0) | imu_accel 14.2 (15.5) | 0.8 0.48 | 0.8 0.18 0.37
+velo20+radar50+trn90           12 | 0 | 1 (unclear 2) | velocimet 10.9 (13.0), altimeter 2.2 (2.5), position 27.9 (77.0) | 2.4 0.39 | 3.3 0.06 0.04
+no camera Vikram: clean                  12 | 0 | 0 (unclear 0) |  | 0.8 0.07 | 0.8 0.03 0.05
+no camera Vikram: radar                  12 | 0 | 0 (unclear 0) | altimeter 2.0, altimeter 3.0, altimeter 4.0 | 0.8 0.07 | 0.8 0.03 0.05
+no camera Vikram: velo                   12 | 0 | 0 (unclear 0) | velocimet 11.0, velocimet 13.0, velocimet 11.5 | 2.4 0.39 | 2.0 0.15 0.04
+no camera Vikram: trn                    12 | 0 | 0 (unclear 0) | position 19.0, position 23.0, position 21.5 | 0.8 0.07 | 3.1 0.04 0.05
+no camera Vikram: imu                    12 | 0 | 0 (unclear 0) | imu_accel 11.5, imu_accel 13.0, imu_accel 12.5 | 0.9 0.49 | 0.8 0.20 0.38
+no camera Vikram: velo20+radar30         12 | 0 | 0 (unclear 0) | velocimet 11.0, altimeter 2.5, velocimet 12.0, altimeter 2.0, velocimet 11.0, altimeter 2.0 | 2.4 0.39 | 2.0 0.15 0.04
+no camera Vikram: velo20+trn35           12 | 0 | 0 (unclear 0) | velocimet 11.0, position 20.5, velocimet 13.0, position 22.0, velocimet 11.5, position 22.0 | 11.3 1.60 | 210.9 2.20 0.04
+no camera Vikram: radar20+trn30          12 | 0 | 0 (unclear 0) | altimeter 2.0, position 21.5, altimeter 3.0, position 24.0, altimeter 4.0, position 22.5 | 0.8 0.07 | 3.1 0.04 0.05
+InSight + Mars lander: clean             8 | 0 | 0 (unclear 0) |  | 0.9 0.08 | 0.9 0.03 0.02
+InSight + Mars lander: radar             8 | 0 | 0 (unclear 0) | altimeter 5.0, altimeter 6.0, altimeter 5.5 | 0.9 0.08 | 0.9 0.03 0.03
+InSight + Mars lander: velo              8 | 0 | 0 (unclear 0) | velocimet 11.0, velocimet 11.0, velocimet 10.5 | 2.4 0.37 | 2.0 0.12 0.02
+InSight + Mars lander: trn               8 | 0 | 0 (unclear 0) | position 19.0, position 23.0, position 21.0 | 0.9 0.08 | 3.4 0.03 0.02
+InSight + Mars lander: imu               8 | 0 | 0 (unclear 7) | imu_accel 20.0, imu_accel 17.0, imu_accel 19.5 | 0.9 0.41 | 0.9 0.18 0.24
+InSight + Mars lander: velo20+radar30    8 | 0 | 0 (unclear 0) | velocimet 11.0, altimeter 4.5, velocimet 11.0, altimeter 3.0, velocimet 11.0, altimeter 3.5 | 6.6 0.41 | 2.0 0.12 0.10
+InSight + Mars lander: velo20+trn35      8 | 0 | 4 (unclear 5) | velocimet 11.0, position 45.0, velocimet 11.0, position 27.0, velocimet 10.5 | 2.4 0.53 | 21.3 0.59 0.04
+InSight + Mars lander: radar20+trn30     8 | 0 | 6 (unclear 8) | altimeter 5.0, position 42.0, altimeter 6.0, altimeter 5.5, position 67.0 | 1.4 0.08 | 3.4 0.03 0.03
+TOTAL replays 988: with a wrong isolation 0, with a missed fault 20

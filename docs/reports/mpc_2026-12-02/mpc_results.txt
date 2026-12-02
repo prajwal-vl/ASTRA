@@ -1,0 +1,66 @@
+﻿start 00:38:53
+20 missions
+results 20/20, errors 0
+lander/controller/case                       | ekf land wrong abort fuel0 | bank land wrong abort fuel0 unclear
+vikram/mpc/clean                             | 2/2 w0 a0 f0         | 2/2 w0 a0 f0 u0
+vikram/mpc/vel20_radar30                     | 0/2 w2 a1 f0         | 2/2 w0 a0 f0 u0
+vikram/mpc/vel_x                             | 2/2 w0 a0 f0         | 2/2 w0 a0 f0 u0
+vikram/mpc/vel_z+                            | 2/2 w0 a0 f0         | 2/2 w0 a0 f0 u0
+vikram/mpc/vel_z-                            | 2/2 w0 a0 f0         | 2/2 w0 a0 f0 u0
+ekf landed 8 of 10 | wrong 2 | abort 1 | out of fuel 0 | slowest wall s 274.2
+bank landed 10 of 10 | wrong 0 | abort 0 | out of fuel 0 | slowest wall s 192.3
+--- every bank mission that didn't land, or isolated a working sensor (* = the old filter landed it)
+exit 0 end 00:56:27
+
+[exited with code 0]
+mpc start 03:03:28
+63 missions
+results 63/63, errors 0
+lander/controller/case                       | ekf land wrong abort fuel0 | bank land wrong abort fuel0 unclear
+vikram/mpc/cam_x                             | 0/0 w0 a0 f0         | 2/3 w0 a0 f0 u0
+vikram/mpc/clean                             | 0/0 w0 a0 f0         | 3/3 w0 a0 f0 u0
+vikram/mpc/imu_z                             | 0/0 w0 a0 f0         | 2/3 w0 a0 f0 u0
+vikram/mpc/laser+                            | 0/0 w0 a0 f0         | 1/3 w0 a0 f0 u0
+vikram/mpc/laser_out_vel                     | 0/0 w0 a0 f0         | 2/3 w0 a0 f0 u0
+vikram/mpc/radar+                            | 0/0 w0 a0 f0         | 2/3 w0 a0 f0 u0
+vikram/mpc/radar-                            | 0/0 w0 a0 f0         | 2/3 w0 a0 f0 u0
+vikram/mpc/radar20_trn30                     | 0/0 w0 a0 f0         | 3/3 w0 a0 f0 u0
+vikram/mpc/radar_trn_same                    | 0/0 w0 a0 f0         | 2/3 w0 a0 f0 u0
+vikram/mpc/trn_out                           | 0/0 w0 a0 f0         | 3/3 w0 a0 f0 u0
+vikram/mpc/trn_x                             | 0/0 w0 a0 f0         | 2/3 w0 a0 f0 u0
+vikram/mpc/trn_z                             | 0/0 w0 a0 f0         | 2/3 w0 a0 f0 u0
+vikram/mpc/vel20_radar30                     | 0/0 w0 a0 f0         | 2/3 w0 a0 f0 u0
+vikram/mpc/vel20_trnx40                      | 0/0 w0 a0 f0         | 1/3 w0 a1 f0 u1
+vikram/mpc/vel_noise                         | 0/0 w0 a0 f0         | 2/3 w0 a0 f0 u0
+vikram/mpc/vel_out                           | 0/0 w0 a0 f0         | 2/3 w0 a0 f0 u0
+vikram/mpc/vel_radar_laser_spread            | 0/0 w0 a0 f0         | 2/3 w0 a0 f0 u0
+vikram/mpc/vel_x                             | 0/0 w0 a0 f0         | 2/3 w0 a0 f0 u0
+vikram/mpc/vel_x_cam_out                     | 0/0 w0 a0 f0         | 2/3 w0 a0 f0 u0
+vikram/mpc/vel_z+                            | 0/0 w0 a0 f0         | 2/3 w0 a0 f0 u0
+vikram/mpc/vel_z-                            | 0/0 w0 a0 f0         | 2/3 w0 a0 f0 u0
+ekf landed 0 of 0 | wrong 0 | abort 0 | out of fuel 0 | slowest wall s 0
+bank landed 43 of 63 | wrong 0 | abort 1 | out of fuel 0 | slowest wall s 147.1
+--- every bank mission that didn't land, or isolated a working sensor (* = the old filter landed it)
+  vikram mpc radar+ 1115 crash ['horizontal_speed_ok', 'tilt_ok'] vz -1.21 vh 1.41 tilt 25.8 fuel 50.5 err 0.6 div 1  iso [['altimeter', 25.5]]  
+  vikram mpc radar- 1115 crash ['horizontal_speed_ok', 'tilt_ok'] vz -1.21 vh 1.41 tilt 25.9 fuel 50.4 err 0.6 div 1  iso [['altimeter', 25.5]]  
+  vikram mpc trn_z 1115 crash ['horizontal_speed_ok', 'tilt_ok'] vz -1.17 vh 1.09 tilt 36.4 fuel 51.8 err 2.48 div 1  iso [['position', 37.5]]  
+  vikram mpc trn_x 1115 crash ['horizontal_speed_ok', 'tilt_ok'] vz -1.72 vh 1.52 tilt 29.8 fuel 53.7 err 2.34 div 1  iso [['position', 37.0]]  
+  vikram mpc vel_z+ 1115 crash ['horizontal_speed_ok', 'tilt_ok'] vz -1.07 vh 1.55 tilt 31.8 fuel 78.0 err 0.4 div 1  iso [['velocimeter', 27.0]]  
+  vikram mpc vel_z- 1115 crash ['vertical_speed_ok', 'horizontal_speed_ok', 'tilt_ok'] vz -2.3 vh 1.97 tilt 31.7 fuel 79.1 err 0.28 div 1  iso [['velocimeter', 26.5]]  
+  vikram mpc vel_x 1115 crash ['horizontal_speed_ok', 'tilt_ok'] vz -1.0 vh 0.79 tilt 46.4 fuel 75.1 err 0.4 div 1  iso [['velocimeter', 25.5]]  
+  vikram mpc vel20_radar30 1115 crash ['horizontal_speed_ok', 'tilt_ok'] vz -1.95 vh 1.76 tilt 34.4 fuel 79.6 err 0.32 div 1  iso [['velocimeter', 27.0], ['altimeter', 40.0]]  
+  vikram mpc vel20_trnx40 1115 crash ['horizontal_speed_ok', 'tilt_ok'] vz -1.72 vh 1.5 tilt 36.6 fuel 78.2 err 1.99 div 1  iso [['velocimeter', 25.5], ['position', 142.0]]  
+  vikram mpc vel20_trnx40 1117 crash ['horizontal_speed_ok'] vz -1.65 vh 2.58 tilt 9.9 fuel 83.5 err 1.33 div 0 abort iso [['velocimeter', 24.0], ['position', 61.5]]  
+  vikram mpc radar_trn_same 1115 crash ['horizontal_speed_ok', 'tilt_ok'] vz -0.55 vh 0.65 tilt 42.8 fuel 48.2 err 2.4 div 1  iso [['altimeter', 25.5], ['position', 37.5]]  
+  vikram mpc vel_out 1115 crash ['horizontal_speed_ok', 'tilt_ok'] vz -0.23 vh 1.33 tilt 17.6 fuel 78.7 err 0.49 div 1  iso []  
+  vikram mpc vel_noise 1115 crash ['vertical_speed_ok', 'horizontal_speed_ok', 'tilt_ok'] vz -2.05 vh 1.81 tilt 35.6 fuel 78.9 err 0.48 div 1  iso [['velocimeter', 103.0]]  
+  vikram mpc laser+ 1116 crash ['horizontal_speed_ok', 'tilt_ok'] vz -1.21 vh 1.36 tilt 39.4 fuel 77.8 err 0.29 div 1  iso [['altimeter_laser', 26.0]]  
+  vikram mpc laser+ 1115 crash ['horizontal_speed_ok', 'tilt_ok'] vz -0.98 vh 1.73 tilt 12.9 fuel 51.2 err 0.58 div 1  iso [['altimeter_laser', 25.0]]  
+  vikram mpc laser_out_vel 1115 crash ['vertical_speed_ok', 'horizontal_speed_ok', 'tilt_ok'] vz -2.34 vh 2.17 tilt 24.4 fuel 79.9 err 0.35 div 1  iso [['velocimeter', 34.5]]  
+  vikram mpc vel_radar_laser_spread 1115 crash ['horizontal_speed_ok', 'tilt_ok'] vz -0.68 vh 1.95 tilt 14.2 fuel 75.4 err 1.9 div 1  iso [['velocimeter', 27.0], ['altimeter', 45.0]]  
+  vikram mpc cam_x 1115 crash ['horizontal_speed_ok', 'tilt_ok'] vz -0.49 vh 1.71 tilt 13.7 fuel 51.2 err 0.46 div 1  iso [['velocity_camera', 28.0]]  
+  vikram mpc vel_x_cam_out 1115 crash ['horizontal_speed_ok', 'tilt_ok'] vz -1.85 vh 2.11 tilt 30.4 fuel 76.0 err 1.09 div 1  iso [['velocimeter', 25.5]]  
+  vikram mpc imu_z 1115 crash ['vertical_speed_ok', 'horizontal_speed_ok', 'tilt_ok'] vz -2.24 vh 1.72 tilt 37.1 fuel 73.5 err 0.4 div 1  iso [['imu_accel', 33.5]]  
+exit 0 end 03:17:15
+
+[exited with code 0]

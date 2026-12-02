@@ -1,0 +1,255 @@
+{
+ "demos": [
+  {
+   "id": "normal",
+   "name": "Normal landing",
+   "what": "No faults or added hazards.",
+   "tested": "it landed safely (seed 101).",
+   "overrides": {
+    "seed": 101,
+    "lidar": {
+     "sensor": "lidar"
+    }
+   }
+  },
+  {
+   "id": "radar",
+   "name": "Radar fault",
+   "what": "The radar slowly drifts by 1 m/s from 20 s, but its readings still look normal.",
+   "tested": "ASTRA isolated only the radar after 4.3 s and landed with 38.4 kg of fuel left (seed 401).",
+   "overrides": {
+    "seed": 401,
+    "lidar": {
+     "sensor": "lidar"
+    },
+    "fault_schedule": [
+     {
+      "channel": "altimeter",
+      "kind": "drift",
+      "trigger": "time",
+      "at": 20,
+      "value": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "hazard",
+   "name": "Late hazard",
+   "what": "Start the mission, then add a hazard at the landing site near the ground.",
+   "hazard": true,
+   "tested": "with the hazard added at about 120 m or 60 m, it changed landing site once and landed safely (seed 301). Heights in between weren't tested.",
+   "overrides": {
+    "seed": 301,
+    "lidar": {
+     "sensor": "lidar"
+    }
+   }
+  },
+  {
+   "id": "impossible",
+   "name": "Impossible start",
+   "what": "Starts at 1500 m, falling at 82.4 m/s. Check the crash warning before starting.",
+   "tested": "the warning said impossible, and it crashed after about 4 s (seed 101).",
+   "overrides": {
+    "seed": 101,
+    "lidar": {
+     "sensor": "lidar"
+    },
+    "initial_position": [
+     0,
+     0,
+     1500
+    ],
+    "initial_velocity": [
+     0,
+     0,
+     -82.4
+    ]
+   }
+  }
+ ],
+ "moon": {
+  "id": "example_lander",
+  "name": "Example lander (copied from ASTRA's Vikram model)",
+  "body": "moon",
+  "description": "Example only. These values come from ASTRA's Vikram model, so this isn't a new or checked vehicle.",
+  "sources": [
+   "https://www.isro.gov.in/Chandrayaan3_Details.html",
+   "https://www.eoportal.org/satellite-missions/chandrayaan-3",
+   "https://arxiv.org/html/2511.03594v2"
+  ],
+  "assumptions": [
+   "Imported and unchecked: ASTRA hasn't compared these values with a real lander.",
+   "Set by ASTRA: PID controller, LiDAR and landing-site changes.",
+   "Set by ASTRA: Site checks: 2 m footprint, slope up to 10°, rocks up to 0.35 m (the stricter of this lander's limits and ASTRA's).",
+   "ASTRA default: Starting tilt [deg]: [3,-4,0].",
+   "ASTRA default: Landing target [m]: [0,0].",
+   "ASTRA default: Engine delay [s]: 0.12.",
+   "ASTRA default: Thruster delay [s]: 0.05.",
+   "ASTRA default: Sensors, navigation, PID settings and flight phases: ASTRA's standard values, not tuned for this lander.",
+   "Dry/propellant split is not public: 800 kg dry + 200 kg propellant at the start of terminal descent (hovering on 2 of 4 engines implies a mass below ~990 kg by then).",
+   "Isp 300 s (typical 800 N bipropellant engine; not published).",
+   "Lateral force and torque from the 8 x 58 N thrusters with ~1 m lever arm; inertia estimated from a 2 m box.",
+   "Start state (1.5 km, -30 m/s) is an ASTRA terminal-descent scenario, not the 30 km rough-braking start."
+  ],
+  "config": {
+   "lander": {
+    "dry_mass": 800,
+    "fuel_mass": 200,
+    "max_thrust": 3200,
+    "min_throttle": 0.15,
+    "isp": 300,
+    "max_lateral_thrust": 116,
+    "rcs_arm": 1,
+    "footprint_radius": 2,
+    "leg_height": 1,
+    "max_torque": [
+     120,
+     120,
+     60
+    ],
+    "inertia_full": [
+     500,
+     500,
+     650
+    ],
+    "ref_area": 4
+   },
+   "limits": {
+    "max_vertical_speed": 2,
+    "max_horizontal_speed": 0.5,
+    "max_tilt_deg": 10,
+    "max_slope_deg": 12,
+    "max_rock_height": 0.4
+   },
+   "initial_position": [
+    -400,
+    200,
+    1500
+   ],
+   "initial_velocity": [
+    8,
+    -4,
+    -30
+   ],
+   "hover_stages": [
+    {
+     "agl": 800,
+     "duration": 12
+    },
+    {
+     "agl": 150,
+     "duration": 22
+    }
+   ],
+   "sensors": {
+    "laser_altimeter": true
+   },
+   "environment": "moon",
+   "controller": "pid",
+   "enable_diversion": true,
+   "lidar": {
+    "sensor": "lidar"
+   },
+   "site": {
+    "footprint_radius": 2,
+    "max_slope_deg": 10,
+    "max_rock_height": 0.35
+   }
+  },
+  "module": "touchdown"
+ },
+ "mars": {
+  "id": "mars_example",
+  "name": "Example lander (copied from ASTRA's Vikram model)",
+  "body": "mars",
+  "description": "Example only. These values come from ASTRA's Vikram model, so this isn't a new or checked vehicle.",
+  "sources": [
+   "https://www.isro.gov.in/Chandrayaan3_Details.html",
+   "https://www.eoportal.org/satellite-missions/chandrayaan-3",
+   "https://arxiv.org/html/2511.03594v2"
+  ],
+  "assumptions": [
+   "Imported and unchecked: ASTRA hasn't compared these values with a real lander.",
+   "Set by ASTRA: PID controller, LiDAR and landing-site changes.",
+   "Set by ASTRA: Site checks: 2 m footprint, slope up to 10°, rocks up to 0.35 m (the stricter of this lander's limits and ASTRA's).",
+   "ASTRA default: Starting tilt [deg]: [3,-4,0].",
+   "ASTRA default: Landing target [m]: [0,0].",
+   "ASTRA default: Engine delay [s]: 0.12.",
+   "ASTRA default: Thruster delay [s]: 0.05.",
+   "ASTRA default: Sensors, navigation, PID settings and flight phases: ASTRA's standard values, not tuned for this lander.",
+   "Dry/propellant split is not public: 800 kg dry + 200 kg propellant at the start of terminal descent (hovering on 2 of 4 engines implies a mass below ~990 kg by then).",
+   "Isp 300 s (typical 800 N bipropellant engine; not published).",
+   "Lateral force and torque from the 8 x 58 N thrusters with ~1 m lever arm; inertia estimated from a 2 m box.",
+   "Start state (1.5 km, -30 m/s) is an ASTRA terminal-descent scenario, not the 30 km rough-braking start."
+  ],
+  "config": {
+   "lander": {
+    "dry_mass": 800,
+    "fuel_mass": 200,
+    "max_thrust": 3200,
+    "min_throttle": 0.15,
+    "isp": 300,
+    "max_lateral_thrust": 116,
+    "rcs_arm": 1,
+    "footprint_radius": 2,
+    "leg_height": 1,
+    "max_torque": [
+     120,
+     120,
+     60
+    ],
+    "inertia_full": [
+     500,
+     500,
+     650
+    ],
+    "ref_area": 4,
+    "drag_cd": 1.2
+   },
+   "limits": {
+    "max_vertical_speed": 2,
+    "max_horizontal_speed": 0.5,
+    "max_tilt_deg": 10,
+    "max_slope_deg": 12,
+    "max_rock_height": 0.4
+   },
+   "initial_position": [
+    -400,
+    200,
+    1500
+   ],
+   "initial_velocity": [
+    8,
+    -4,
+    -30
+   ],
+   "hover_stages": [
+    {
+     "agl": 800,
+     "duration": 12
+    },
+    {
+     "agl": 150,
+     "duration": 22
+    }
+   ],
+   "sensors": {
+    "laser_altimeter": true
+   },
+   "environment": "mars",
+   "controller": "pid",
+   "enable_diversion": true,
+   "lidar": {
+    "sensor": "lidar"
+   },
+   "site": {
+    "footprint_radius": 2,
+    "max_slope_deg": 10,
+    "max_rock_height": 0.35
+   }
+  },
+  "module": "touchdown"
+ }
+}

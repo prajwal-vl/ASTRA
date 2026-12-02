@@ -1,10 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+# Node
 node_modules/
-dist/
-.vite/
-*.tsbuildinfo
-*.log
+frontend/dist/
+# Runtime data (telemetry archives, checkpoints, reports are generated)
+data/telemetry/
+data/reports/
+machine_learning/checkpoints/*
+!machine_learning/checkpoints/.gitkeep
+# Env
 .env
-.env.*
-!.env.example
+*.log
+.DS_Store
+ASTRA_full.bundle
+*.zip
+*.tsbuildinfo
+NEW Changes/
+# Fault panel
+hardware/esp32_panel/src/secrets.h
+hardware/esp32_panel/.pio/
+
 # Over the GitHub 100 MB limit and not used by the app
 frontend/public/astra_transparent.mov

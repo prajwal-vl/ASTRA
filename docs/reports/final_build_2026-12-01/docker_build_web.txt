@@ -1,0 +1,118 @@
+--progress is a global compose flag, better use `docker compose --progress xx build ...
+ Image astra-local-web Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 988B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from web.Dockerfile
+#2 transferring dockerfile: 386B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:22-alpine
+#3 ...
+
+#4 [internal] load metadata for docker.io/library/nginx:1.27-alpine
+#4 DONE 1.8s
+
+#3 [internal] load metadata for docker.io/library/node:22-alpine
+#3 DONE 1.8s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 402B done
+#5 DONE 0.0s
+
+#6 [stage-1 1/3] FROM docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+#6 resolve docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10 0.0s done
+#6 DONE 0.1s
+
+#7 [build 1/6] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#7 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 0.0s done
+#7 DONE 0.1s
+
+#8 [internal] load build context
+#8 transferring context: 1.72MB 0.1s done
+#8 DONE 0.1s
+
+#9 [build 3/6] COPY frontend/package*.json ./
+#9 CACHED
+
+#10 [build 2/6] WORKDIR /web
+#10 CACHED
+
+#11 [build 4/6] RUN npm ci
+#11 CACHED
+
+#12 [build 5/6] COPY frontend ./
+#12 DONE 0.1s
+
+#13 [build 6/6] RUN npm run build
+#13 0.635 
+#13 0.635 > astra-frontend@0.1.0 build
+#13 0.635 > tsc -b && vite build
+#13 0.635 
+#13 8.236 vite v5.4.10 building for production...
+#13 8.287 transforming...
+#13 16.33 ✓ 1479 modules transformed.
+#13 16.70 rendering chunks...
+#13 16.71 [plugin:vite:reporter] [plugin vite:reporter] 
+#13 16.71 (!) /web/src/public-site/PlanetScene.tsx is dynamically imported by /web/src/public-site/Landing.tsx but also statically imported by /web/src/public-site/Landing.tsx, dynamic import will not move module into another chunk.
+#13 16.71 
+#13 16.94 computing gzip size...
+#13 16.98 dist/index.html                                     0.92 kB │ gzip:   0.50 kB
+#13 16.98 dist/assets/index-U0x-JG51.css                     32.26 kB │ gzip:   7.31 kB
+#13 16.98 dist/assets/BarChart-Ygpa5PXm.js                    0.32 kB │ gzip:   0.23 kB
+#13 16.98 dist/assets/Line-BPIGe0hm.js                        1.39 kB │ gzip:   0.78 kB
+#13 16.98 dist/assets/presets-D9WILPAX.js                     1.98 kB │ gzip:   1.02 kB
+#13 16.98 dist/assets/Telemetry-CsDknX-F.js                   2.87 kB │ gzip:   1.21 kB
+#13 16.98 dist/assets/FaultInjection-9IUSOJAQ.js              3.73 kB │ gzip:   1.67 kB
+#13 16.98 dist/assets/ControllerComparison-BjpTXVy0.js        4.00 kB │ gzip:   1.51 kB
+#13 16.98 dist/assets/StlPreview-DUmE_TF0.js                  5.74 kB │ gzip:   2.73 kB
+#13 16.98 dist/assets/WorldCard-CPSFZnHs.js                   6.04 kB │ gzip:   2.49 kB
+#13 16.98 dist/assets/ui-ivSxWcpD.js                          6.12 kB │ gzip:   2.18 kB
+#13 16.98 dist/assets/Evidence-CoZqmp7t.js                    6.26 kB │ gzip:   2.39 kB
+#13 16.98 dist/assets/Results-CotSyFVM.js                     7.03 kB │ gzip:   3.01 kB
+#13 16.98 dist/assets/RLLab-DKcalJka.js                       7.29 kB │ gzip:   2.66 kB
+#13 16.98 dist/assets/MissionControl-psgH2X9d.js              7.31 kB │ gzip:   2.58 kB
+#13 16.98 dist/assets/Overview-VRr2nwV2.js                    8.31 kB │ gzip:   3.05 kB
+#13 16.98 dist/assets/ScenarioBuilder-iHiNpvKY.js             8.48 kB │ gzip:   2.99 kB
+#13 16.98 dist/assets/MoonScene-DgFboJv1.js                   9.12 kB │ gzip:   3.53 kB
+#13 16.98 dist/assets/ExperimentLab-D_IKMUBK.js               9.25 kB │ gzip:   2.96 kB
+#13 16.98 dist/assets/RoverScene-B-QVCbhX.js                 10.57 kB │ gzip:   4.42 kB
+#13 16.98 dist/assets/MarsLander-AvA1i4kP.js                 10.87 kB │ gzip:   2.98 kB
+#13 16.98 dist/assets/OrbitControls-DdRul6sH.js              15.77 kB │ gzip:   4.89 kB
+#13 16.98 dist/assets/TouchdownScene-B_aTba6V.js             15.80 kB │ gzip:   6.18 kB
+#13 16.98 dist/assets/RoverPage-BOVPrQ-k.js                  22.43 kB │ gzip:   7.91 kB
+#13 16.98 dist/assets/Series-CtsmnqZs.js                     35.69 kB │ gzip:   9.00 kB
+#13 16.98 dist/assets/Landing-96NXyABW.js                    38.49 kB │ gzip:  12.67 kB
+#13 16.98 dist/assets/parts-CGMZwB8w.js                      39.78 kB │ gzip:  13.80 kB
+#13 16.98 dist/assets/LandingSimPage-Cm-rM5uz.js             94.18 kB │ gzip:  30.66 kB
+#13 16.98 dist/assets/index-D4_P_UDN.js                     181.29 kB │ gzip:  59.81 kB
+#13 16.98 dist/assets/generateCategoricalChart-Co0j-P9r.js  373.24 kB │ gzip: 103.60 kB
+#13 16.98 dist/assets/react-three-fiber.esm-CUAgEY9W.js     815.58 kB │ gzip: 219.11 kB
+#13 16.98 ✓ built in 8.72s
+#13 DONE 17.1s
+
+#6 [stage-1 1/3] FROM docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+#6 CACHED
+
+#14 [stage-1 2/3] COPY --from=build /web/dist /usr/share/nginx/html
+#14 DONE 0.1s
+
+#15 [stage-1 3/3] COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
+#15 DONE 0.1s
+
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 0.2s done
+#16 exporting manifest sha256:93488a14e73cf893a5765d6a2e0e8bd34f1b57d721266be2251c193c754ae69d 0.0s done
+#16 exporting config sha256:673f35c89560721e0b9611ba8794da31910a8598cf7b47bb67019ec8708da36f 0.0s done
+#16 exporting attestation manifest sha256:2ce8683b5b4e9383d2e188f2f997ad5f9ea026dd93795c58a32313ab6fc944b4 0.0s done
+#16 exporting manifest list sha256:06674127f4cbdda925532d111d1e59d40ecb33afafe9feba3b864642c9af8fd3 0.0s done
+#16 naming to docker.io/library/astra-local-web:latest
+#16 naming to docker.io/library/astra-local-web:latest done
+#16 unpacking to docker.io/library/astra-local-web:latest 0.1s done
+#16 DONE 0.5s
+
+#17 resolving provenance for metadata file
+#17 DONE 0.0s
+ Image astra-local-web Built 

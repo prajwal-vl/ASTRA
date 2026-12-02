@@ -1,0 +1,44 @@
+{"seed": 101, "outcome": "landed", "abort": false, "site_changes": 0, "landing_error_m": 0.5084313973003642, "fuel_left_kg": 70.04211125171639, "simulated_s": 205.25, "real_s": 29.7}
+{"seed": 102, "outcome": "landed", "abort": false, "site_changes": 0, "landing_error_m": 0.6250092859292827, "fuel_left_kg": 69.2303106434138, "simulated_s": 205.98, "real_s": 37.3}
+{"seed": 103, "outcome": "landed", "abort": false, "site_changes": 0, "landing_error_m": 0.08412067048903082, "fuel_left_kg": 70.60492752192518, "simulated_s": 205.24, "real_s": 23.1}
+{"seed": 104, "outcome": "landed", "abort": false, "site_changes": 1, "landing_error_m": 0.4237107885662981, "fuel_left_kg": 67.19027393593372, "simulated_s": 207.37, "real_s": 19.5}
+{"seed": 105, "outcome": "landed", "abort": false, "site_changes": 0, "landing_error_m": 0.8164623804154888, "fuel_left_kg": 69.66160378701794, "simulated_s": 205.96, "real_s": 18.2}
+{"runs": 5, "landed": 5, "aborts": 0, "max_site_changes": 1, "sensor": "lidar (replaces Vikram's camera)", "controller": "pid"}
+=== 1+2: best case vs real physics, and smaller steps (best case must never hit faster than real physics)
+vikram             h=1500 side= 0 down=  60.0 (0.80x limit) risky             best=  0.01 fine=  0.00 real=  1.46 ok    28 ms
+vikram             h=1500 side= 0 down=  76.4 (1.02x limit) impossible        best= 15.55 fine= 15.54 real= 32.42 ok    66 ms
+vikram             h=1500 side= 0 down=  86.2 (1.15x limit) impossible        best= 43.13 fine= 43.13 real= 51.61 ok    58 ms
+vikram             h= 400 side= 0 down=  32.3 (0.80x limit) risky             best=  0.00 fine=  0.00 real=  1.77 ok    14 ms
+vikram             h= 400 side= 0 down=  41.2 (1.02x limit) impossible        best=  8.54 fine=  8.54 real= 21.31 ok    31 ms
+vikram             h= 400 side= 0 down=  46.5 (1.15x limit) impossible        best= 23.21 fine= 23.21 real= 30.34 ok    23 ms
+insight            h=1000 side= 0 down=  89.0 (0.80x limit) risky             best=  0.00 fine=  0.00 real=  5.25 ok    22 ms
+insight            h=1000 side= 0 down= 113.5 (1.02x limit) impossible        best= 21.03 fine= 21.06 real= 50.01 ok    57 ms
+insight            h=1000 side= 0 down= 127.9 (1.15x limit) impossible        best= 58.68 fine= 58.69 real= 74.45 ok    48 ms
+insight            h= 400 side=40 down=  57.4 (0.80x limit) risky             best=  0.00 fine=  0.00 real=  0.98 ok    15 ms
+insight            h= 400 side=40 down=  73.1 (1.02x limit) impossible        best= 14.05 fine= 14.07 real= 39.15 ok    45 ms
+insight            h= 400 side=40 down=  82.5 (1.15x limit) impossible        best= 39.09 fine= 39.09 real= 54.02 ok    27 ms
+astra_default_mars h=2000 side= 0 down= 100.9 (0.80x limit) risky             best=  0.00 fine=  0.00 real=  5.90 ok    41 ms
+astra_default_mars h=2000 side= 0 down= 128.7 (1.02x limit) impossible        best= 23.80 fine= 23.81 real= 56.06 ok   101 ms
+astra_default_mars h=2000 side= 0 down= 145.1 (1.15x limit) impossible        best= 66.05 fine= 66.05 real= 83.33 ok    92 ms
+=== fuel-limited starts (slow start, little fuel)
+vikram             h=3000 fuel=  5 impossible        best= 79.30 real= 81.23 ok
+vikram             h=3000 fuel= 20 impossible        best= 32.32 real= 36.61 ok
+vikram             h=3000 fuel= 60 no_problem_found  best=  0.01 real=  6.51 ok
+insight            h=1000 fuel=  5 impossible        best= 48.40 real= 54.64 ok
+=== 3: full missions (PID, real autonomy). An 'impossible' start that lands is a serious bug
+vikram             h=1500 down=  37.5 (0.50x) check=no_problem_found  mission=landed vz=-0.6 20 s
+vikram             h=1500 down=  60.0 (0.80x) check=risky             mission=landed vz=-0.6 17 s
+vikram             h=1500 down=  71.2 (0.95x) check=risky             mission=crash vz=-16.1 4 s
+vikram             h=1500 down=  76.4 (1.02x) check=impossible        mission=crash vz=-32.5 3 s
+vikram             h=1500 down=  82.4 (1.10x) check=impossible        mission=crash vz=-45.0 4 s
+insight            h=1000 down=  55.6 (0.50x) check=no_problem_found  mission=landed vz=-0.6 9 s
+insight            h=1000 down=  89.0 (0.80x) check=risky             mission=landed vz=-0.6 10 s
+insight            h=1000 down= 105.7 (0.95x) check=risky             mission=crash vz=-31.8 2 s
+insight            h=1000 down= 113.5 (1.02x) check=impossible        mission=crash vz=-50.2 2 s
+insight            h=1000 down= 122.3 (1.10x) check=impossible        mission=crash vz=-66.1 2 s
+astra_default_mars h=2000 down=  63.1 (0.50x) check=no_problem_found  mission=landed vz=-0.6 13 s
+astra_default_mars h=2000 down= 100.9 (0.80x) check=risky             mission=landed vz=-0.6 13 s
+astra_default_mars h=2000 down= 119.9 (0.95x) check=risky             mission=crash vz=-35.3 4 s
+astra_default_mars h=2000 down= 128.7 (1.02x) check=impossible        mission=crash vz=-56.0 4 s
+astra_default_mars h=2000 down= 138.8 (1.10x) check=impossible        mission=crash vz=-73.7 2 s
+RESULT: bound broken: never | impossible but landed: never

@@ -1,0 +1,9 @@
+Run with the real app's code and packages (astra-local-api:latest), a temporary SQLite address and no saved data:
+tests/unit: custom_mission, cad, tuning, panel, mpc_tilt, small_fixes, presets, report_card, feasibility, fault_schedule,
+navigation_bank, site_stability
+109 passed in 107.70s. None were skipped. This isn't the full test suite.
+
+Full test suite: scripts/final_check.ps1, run once with the same code and image and a temporary PostgreSQL database.
+384 passed, 1 warning in 461.58s (0:07:41). None failed or were skipped.
+The warning: Starlette's test client will need a different package (httpx2). It only affects testing.
+The frontend types, frontend build, backend and frontend page checks also passed. Exit code: 0.

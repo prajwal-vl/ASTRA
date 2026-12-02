@@ -1,0 +1,56 @@
+﻿camera start 01:42:10
+results 120 of 120 errors []
+clean      new    landed 10/10 abort 0 on hazard 0 | changes [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | worst error 0.61 m | least fuel 69.0 kg
+clean      old    landed 8/10 abort 9 on hazard 0 | changes [1, 69, 75, 81, 84, 88, 90, 90, 90, 93] | worst error 0.81 m | least fuel 0.0 kg
+clean      lidar  landed 10/10 abort 0 on hazard 0 | changes [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | worst error 0.61 m | least fuel 69.0 kg
+hazard100  new    landed 10/10 abort 0 on hazard 0 | changes [1, 1, 1, 1, 1, 1, 1, 1, 1, 1] | worst error 0.86 m | least fuel 67.1 kg
+hazard100  old    landed 1/10 abort 10 on hazard 9 | changes [1, 69, 75, 81, 84, 88, 90, 90, 91, 93] | worst error 0.81 m | least fuel 0.0 kg
+hazard100  lidar  landed 10/10 abort 0 on hazard 0 | changes [1, 1, 1, 1, 1, 1, 1, 1, 1, 1] | worst error 1.89 m | least fuel 64.0 kg
+hazard60   new    landed 10/10 abort 0 on hazard 0 | changes [1, 1, 1, 1, 1, 1, 1, 1, 1, 1] | worst error 0.92 m | least fuel 67.6 kg
+hazard60   old    landed 1/10 abort 10 on hazard 9 | changes [1, 69, 75, 81, 84, 88, 90, 90, 91, 93] | worst error 0.92 m | least fuel 0.0 kg
+hazard60   lidar  landed 10/10 abort 0 on hazard 0 | changes [1, 1, 1, 1, 1, 1, 1, 1, 1, 1] | worst error 1.24 m | least fuel 63.8 kg
+hazard25   new    landed 10/10 abort 0 on hazard 0 | changes [1, 1, 1, 1, 1, 1, 1, 1, 1, 1] | worst error 1.15 m | least fuel 67.3 kg
+hazard25   old    landed 1/10 abort 10 on hazard 9 | changes [1, 69, 75, 81, 84, 88, 90, 90, 91, 93] | worst error 0.98 m | least fuel 0.0 kg
+hazard25   lidar  landed 10/10 abort 6 on hazard 0 | changes [0, 0, 0, 0, 0, 0, 1, 1, 1, 1] | worst error 2.19 m | least fuel 63.7 kg
+clean 1204 landed [] changes 0 after 0   fuel 70.0 err 0.44 final SAFE [] {'>150': {'UNCERTAIN': 15, 'SAFE': 20}, '80-160': {'SAFE': 64}, '30-80': {'SAFE': 9}, '<30': {'SAFE': 21}}
+clean 1205 landed [] changes 0 after 0   fuel 72.3 err 0.44 final SAFE [] {'>150': {'UNCERTAIN': 26, 'SAFE': 11}, '80-160': {'SAFE': 64}, '30-80': {'SAFE': 9}, '<30': {'SAFE': 20}}
+clean 1206 landed [] changes 0 after 0   fuel 71.0 err 0.23 final SAFE [] {'>150': {'UNCERTAIN': 10, 'SAFE': 26}, '80-160': {'SAFE': 65}, '30-80': {'SAFE': 9}, '<30': {'SAFE': 20}}
+clean 1207 landed [] changes 0 after 0   fuel 72.0 err 0.17 final SAFE [] {'>150': {'UNCERTAIN': 22, 'SAFE': 14}, '80-160': {'SAFE': 65}, '30-80': {'SAFE': 9}, '<30': {'SAFE': 20}}
+clean 1208 landed [] changes 0 after 0   fuel 72.8 err 0.31 final SAFE [] {'>150': {'UNCERTAIN': 14, 'SAFE': 20}, '80-160': {'SAFE': 64}, '30-80': {'SAFE': 9}, '<30': {'SAFE': 20}}
+clean 1209 landed [] changes 0 after 0   fuel 70.0 err 0.61 final SAFE [] {'>150': {'UNCERTAIN': 28, 'SAFE': 8}, '80-160': {'SAFE': 65}, '30-80': {'SAFE': 9}, '<30': {'SAFE': 21}}
+clean 1210 landed [] changes 0 after 0   fuel 69.0 err 0.5 final SAFE [] {'>150': {'UNSAFE': 1, 'UNCERTAIN': 15, 'SAFE': 21}, '80-160': {'SAFE': 63}, '30-80': {'SAFE': 10}, '<30': {'SAFE': 21}}
+clean 1211 landed [] changes 0 after 0   fuel 70.7 err 0.28 final SAFE [] {'>150': {'UNCERTAIN': 21, 'SAFE': 13}, '80-160': {'SAFE': 59, 'UNCERTAIN': 5}, '30-80': {'SAFE': 10}, '<30': {'SAFE': 20}}
+clean 1212 landed [] changes 0 after 0   fuel 72.8 err 0.38 final SAFE [] {'>150': {'UNCERTAIN': 21, 'SAFE': 15}, '80-160': {'SAFE': 63}, '30-80': {'SAFE': 10}, '<30': {'SAFE': 20}}
+clean 1213 landed [] changes 0 after 0   fuel 70.4 err 0.37 final SAFE [] {'>150': {'UNCERTAIN': 11, 'SAFE': 26}, '80-160': {'SAFE': 63}, '30-80': {'SAFE': 10}, '<30': {'SAFE': 20}}
+hazard100 1204 landed [] changes 1 after 1   fuel 68.8 err 0.64 final SAFE [] {'>150': {'UNCERTAIN': 15, 'SAFE': 20}, '80-160': {'SAFE': 63, 'UNSAFE': 1}, '30-80': {'SAFE': 11}, '<30': {'SAFE': 21}}
+hazard100 1205 landed [] changes 1 after 1   fuel 70.7 err 0.86 final SAFE [] {'>150': {'UNCERTAIN': 26, 'SAFE': 11}, '80-160': {'SAFE': 63, 'UNSAFE': 1}, '30-80': {'SAFE': 12}, '<30': {'SAFE': 19}}
+hazard100 1206 landed [] changes 1 after 1   fuel 69.4 err 0.32 final SAFE [] {'>150': {'UNCERTAIN': 10, 'SAFE': 26}, '80-160': {'SAFE': 64, 'UNSAFE': 1}, '30-80': {'SAFE': 12}, '<30': {'SAFE': 19}}
+hazard100 1207 landed [] changes 1 after 1   fuel 71.0 err 0.44 final SAFE [] {'>150': {'UNCERTAIN': 22, 'SAFE': 14}, '80-160': {'SAFE': 64, 'UNSAFE': 1}, '30-80': {'SAFE': 11}, '<30': {'SAFE': 19}}
+hazard100 1208 landed [] changes 1 after 1   fuel 71.5 err 0.25 final SAFE [] {'>150': {'UNCERTAIN': 14, 'SAFE': 20}, '80-160': {'SAFE': 63, 'UNSAFE': 1}, '30-80': {'SAFE': 12}, '<30': {'SAFE': 19}}
+hazard100 1209 landed [] changes 1 after 1   fuel 67.5 err 0.1 final SAFE [] {'>150': {'UNCERTAIN': 28, 'SAFE': 8}, '80-160': {'SAFE': 64, 'UNSAFE': 1}, '30-80': {'SAFE': 14}, '<30': {'SAFE': 21}}
+hazard100 1210 landed [] changes 1 after 1   fuel 67.1 err 0.82 final SAFE [] {'>150': {'UNSAFE': 1, 'UNCERTAIN': 15, 'SAFE': 21}, '80-160': {'SAFE': 63, 'UNSAFE': 1}, '30-80': {'SAFE': 12}, '<30': {'SAFE': 21}}
+hazard100 1211 landed [] changes 1 after 1   fuel 68.7 err 0.54 final SAFE [] {'>150': {'UNCERTAIN': 21, 'SAFE': 13}, '80-160': {'SAFE': 58, 'UNCERTAIN': 5, 'UNSAFE': 1}, '30-80': {'SAFE': 13}, '<30': {'SAFE': 20}}
+hazard100 1212 landed [] changes 1 after 1   fuel 71.1 err 0.06 final SAFE [] {'>150': {'UNCERTAIN': 21, 'SAFE': 15}, '80-160': {'SAFE': 63, 'UNSAFE': 1}, '30-80': {'SAFE': 12}, '<30': {'SAFE': 19}}
+hazard100 1213 landed [] changes 1 after 1   fuel 68.8 err 0.4 final SAFE [] {'>150': {'UNCERTAIN': 11, 'SAFE': 26}, '80-160': {'SAFE': 63, 'UNSAFE': 1}, '30-80': {'SAFE': 11}, '<30': {'SAFE': 20}}
+hazard25 1204 landed [] changes 1 after 1   fuel 67.9 err 0.35 final SAFE [] {'>150': {'UNCERTAIN': 15, 'SAFE': 20}, '80-160': {'SAFE': 64}, '30-80': {'SAFE': 9}, '<30': {'SAFE': 23, 'UNSAFE': 1}}
+hazard25 1205 landed [] changes 1 after 1   fuel 70.5 err 0.94 final SAFE [] {'>150': {'UNCERTAIN': 26, 'SAFE': 11}, '80-160': {'SAFE': 64}, '30-80': {'SAFE': 9}, '<30': {'SAFE': 21, 'UNSAFE': 1}}
+hazard25 1206 landed [] changes 1 after 1   fuel 69.1 err 0.59 final SAFE [] {'>150': {'UNCERTAIN': 10, 'SAFE': 26}, '80-160': {'SAFE': 65}, '30-80': {'SAFE': 9}, '<30': {'SAFE': 21, 'UNSAFE': 1}}
+hazard25 1207 landed [] changes 1 after 1   fuel 70.8 err 0.6 final SAFE [] {'>150': {'UNCERTAIN': 22, 'SAFE': 14}, '80-160': {'SAFE': 65}, '30-80': {'SAFE': 9}, '<30': {'SAFE': 20, 'UNSAFE': 1}}
+hazard25 1208 landed [] changes 1 after 1   fuel 72.1 err 0.09 final SAFE [] {'>150': {'UNCERTAIN': 14, 'SAFE': 20}, '80-160': {'SAFE': 64}, '30-80': {'SAFE': 9}, '<30': {'SAFE': 20, 'UNSAFE': 1}}
+hazard25 1209 landed [] changes 1 after 1   fuel 67.5 err 1.1 final SAFE [] {'>150': {'UNCERTAIN': 28, 'SAFE': 8}, '80-160': {'SAFE': 65}, '30-80': {'SAFE': 9}, '<30': {'SAFE': 23, 'UNSAFE': 1}}
+hazard25 1210 landed [] changes 1 after 1   fuel 67.6 err 0.71 final SAFE [] {'>150': {'UNSAFE': 1, 'UNCERTAIN': 15, 'SAFE': 21}, '80-160': {'SAFE': 63}, '30-80': {'SAFE': 10}, '<30': {'SAFE': 22, 'UNSAFE': 1}}
+hazard25 1211 landed [] changes 1 after 1   fuel 69.1 err 0.78 final SAFE [] {'>150': {'UNCERTAIN': 21, 'SAFE': 13}, '80-160': {'SAFE': 59, 'UNCERTAIN': 5}, '30-80': {'SAFE': 10}, '<30': {'SAFE': 21, 'UNSAFE': 1}}
+hazard25 1212 landed [] changes 1 after 1   fuel 71.8 err 0.52 final SAFE [] {'>150': {'UNCERTAIN': 21, 'SAFE': 15}, '80-160': {'SAFE': 63}, '30-80': {'SAFE': 10}, '<30': {'SAFE': 20, 'UNSAFE': 1}}
+hazard25 1213 landed [] changes 1 after 1   fuel 67.3 err 1.15 final SAFE [] {'>150': {'UNCERTAIN': 11, 'SAFE': 26}, '80-160': {'SAFE': 63}, '30-80': {'SAFE': 10}, '<30': {'SAFE': 24, 'UNSAFE': 1}}
+hazard60 1204 landed [] changes 1 after 1   fuel 68.0 err 0.33 final SAFE [] {'>150': {'UNCERTAIN': 15, 'SAFE': 20}, '80-160': {'SAFE': 64}, '30-80': {'SAFE': 12, 'UNSAFE': 1}, '<30': {'SAFE': 20}}
+hazard60 1205 landed [] changes 1 after 1   fuel 70.7 err 0.92 final SAFE [] {'>150': {'UNCERTAIN': 26, 'SAFE': 11}, '80-160': {'SAFE': 64}, '30-80': {'SAFE': 11, 'UNSAFE': 1}, '<30': {'SAFE': 19}}
+hazard60 1206 landed [] changes 1 after 1   fuel 69.4 err 0.51 final SAFE [] {'>150': {'UNCERTAIN': 10, 'SAFE': 26}, '80-160': {'SAFE': 65}, '30-80': {'SAFE': 11, 'UNSAFE': 1}, '<30': {'SAFE': 19}}
+hazard60 1207 landed [] changes 1 after 1   fuel 70.9 err 0.52 final SAFE [] {'>150': {'UNCERTAIN': 22, 'SAFE': 14}, '80-160': {'SAFE': 65}, '30-80': {'SAFE': 10, 'UNSAFE': 1}, '<30': {'SAFE': 19}}
+hazard60 1208 landed [] changes 1 after 1   fuel 71.3 err 0.19 final SAFE [] {'>150': {'UNCERTAIN': 14, 'SAFE': 20}, '80-160': {'SAFE': 64}, '30-80': {'SAFE': 11, 'UNSAFE': 1}, '<30': {'SAFE': 19}}
+hazard60 1209 landed [] changes 1 after 1   fuel 67.6 err 0.32 final SAFE [] {'>150': {'UNCERTAIN': 28, 'SAFE': 8}, '80-160': {'SAFE': 65}, '30-80': {'SAFE': 12, 'UNSAFE': 1}, '<30': {'SAFE': 20}}
+hazard60 1210 landed [] changes 1 after 1   fuel 68.2 err 0.17 final SAFE [] {'>150': {'UNSAFE': 1, 'UNCERTAIN': 15, 'SAFE': 21}, '80-160': {'SAFE': 63}, '30-80': {'SAFE': 10, 'UNSAFE': 1}, '<30': {'SAFE': 21}}
+hazard60 1211 landed [] changes 1 after 1   fuel 69.2 err 0.8 final SAFE [] {'>150': {'UNCERTAIN': 21, 'SAFE': 13}, '80-160': {'SAFE': 59, 'UNCERTAIN': 5}, '30-80': {'SAFE': 11, 'UNSAFE': 1}, '<30': {'SAFE': 20}}
+hazard60 1212 landed [] changes 1 after 1   fuel 71.3 err 0.16 final SAFE [] {'>150': {'UNCERTAIN': 21, 'SAFE': 15}, '80-160': {'SAFE': 63}, '30-80': {'SAFE': 11, 'UNSAFE': 1}, '<30': {'SAFE': 20}}
+hazard60 1213 landed [] changes 1 after 1   fuel 67.7 err 0.8 final SAFE [] {'>150': {'UNCERTAIN': 11, 'SAFE': 26}, '80-160': {'SAFE': 63}, '30-80': {'SAFE': 14, 'UNSAFE': 1}, '<30': {'SAFE': 19}}
+camera exit 0 02:10:32
+

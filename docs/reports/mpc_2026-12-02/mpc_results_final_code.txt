@@ -1,0 +1,77 @@
+﻿mpc start 03:51:03
+32 missions
+results 32/32, errors 0
+lander/controller/case                       | ekf land wrong abort fuel0 | bank land wrong abort fuel0 unclear
+insight/mpc/clean                            | 0/0 w0 a0 f0         | 2/2 w0 a0 f0 u0
+insight/mpc/imu_z                            | 0/0 w0 a0 f0         | 2/2 w0 a0 f0 u2
+insight/mpc/radar+                           | 0/0 w0 a0 f0         | 2/2 w0 a0 f0 u0
+insight/mpc/radar20_trn30                    | 0/0 w0 a0 f0         | 2/2 w0 a0 f0 u1
+insight/mpc/radar_trn_same                   | 0/0 w0 a0 f0         | 2/2 w0 a0 f0 u2
+insight/mpc/vel20_radar30                    | 0/0 w0 a0 f0         | 2/2 w0 a0 f0 u0
+insight/mpc/vel_x                            | 0/0 w0 a0 f0         | 2/2 w0 a0 f0 u0
+insight/mpc/vel_z+                           | 0/0 w0 a0 f0         | 2/2 w0 a0 f0 u0
+mars/mpc/clean                               | 0/0 w0 a0 f0         | 2/2 w0 a0 f0 u0
+mars/mpc/imu_z                               | 0/0 w0 a0 f0         | 2/2 w0 a0 f0 u2
+mars/mpc/radar+                              | 0/0 w0 a0 f0         | 2/2 w0 a0 f0 u1
+mars/mpc/radar20_trn30                       | 0/0 w0 a0 f0         | 2/2 w0 a0 f0 u2
+mars/mpc/radar_trn_same                      | 0/0 w0 a0 f0         | 2/2 w0 a0 f0 u2
+mars/mpc/vel20_radar30                       | 0/0 w0 a0 f0         | 2/2 w0 a0 f0 u2
+mars/mpc/vel_x                               | 0/0 w0 a0 f0         | 2/2 w0 a0 f0 u0
+mars/mpc/vel_z+                              | 0/0 w0 a0 f0         | 2/2 w0 a0 f0 u0
+ekf landed 0 of 0 | wrong 0 | abort 0 | out of fuel 0 | slowest wall s 0
+bank landed 32 of 32 | wrong 0 | abort 0 | out of fuel 0 | slowest wall s 67.3
+--- every bank mission that didn't land, or isolated a working sensor (* = the old filter landed it)
+63 missions
+results 63/63, errors 0
+lander/controller/case                       | ekf land wrong abort fuel0 | bank land wrong abort fuel0 unclear
+vikram/mpc/cam_x                             | 0/0 w0 a0 f0         | 3/3 w0 a0 f0 u0
+vikram/mpc/clean                             | 0/0 w0 a0 f0         | 3/3 w0 a0 f0 u0
+vikram/mpc/imu_z                             | 0/0 w0 a0 f0         | 3/3 w0 a0 f0 u0
+vikram/mpc/laser+                            | 0/0 w0 a0 f0         | 3/3 w0 a0 f0 u0
+vikram/mpc/laser_out_vel                     | 0/0 w0 a0 f0         | 3/3 w0 a0 f0 u0
+vikram/mpc/radar+                            | 0/0 w0 a0 f0         | 3/3 w0 a0 f0 u0
+vikram/mpc/radar-                            | 0/0 w0 a0 f0         | 3/3 w0 a0 f0 u0
+vikram/mpc/radar20_trn30                     | 0/0 w0 a0 f0         | 3/3 w0 a0 f0 u0
+vikram/mpc/radar_trn_same                    | 0/0 w0 a0 f0         | 3/3 w0 a0 f0 u0
+vikram/mpc/trn_out                           | 0/0 w0 a0 f0         | 3/3 w0 a0 f0 u0
+vikram/mpc/trn_x                             | 0/0 w0 a0 f0         | 3/3 w0 a0 f0 u0
+vikram/mpc/trn_z                             | 0/0 w0 a0 f0         | 3/3 w0 a0 f0 u0
+vikram/mpc/vel20_radar30                     | 0/0 w0 a0 f0         | 3/3 w0 a0 f0 u2
+vikram/mpc/vel20_trnx40                      | 0/0 w0 a0 f0         | 2/3 w0 a1 f0 u1
+vikram/mpc/vel_noise                         | 0/0 w0 a0 f0         | 3/3 w0 a0 f0 u0
+vikram/mpc/vel_out                           | 0/0 w0 a0 f0         | 3/3 w0 a0 f0 u0
+vikram/mpc/vel_radar_laser_spread            | 0/0 w0 a0 f0         | 2/3 w0 a1 f0 u0
+vikram/mpc/vel_x                             | 0/0 w0 a0 f0         | 3/3 w0 a0 f0 u0
+vikram/mpc/vel_x_cam_out                     | 0/0 w0 a0 f0         | 2/3 w0 a0 f0 u0
+vikram/mpc/vel_z+                            | 0/0 w0 a0 f0         | 3/3 w0 a0 f0 u0
+vikram/mpc/vel_z-                            | 0/0 w0 a0 f0         | 3/3 w0 a0 f0 u0
+ekf landed 0 of 0 | wrong 0 | abort 0 | out of fuel 0 | slowest wall s 0
+bank landed 60 of 63 | wrong 0 | abort 2 | out of fuel 0 | slowest wall s 199.3
+--- every bank mission that didn't land, or isolated a working sensor (* = the old filter landed it)
+  vikram mpc vel20_trnx40 1117 crash ['horizontal_speed_ok'] vz -0.43 vh 0.52 tilt 5.6 fuel 72.9 err 1.29 div 0 abort iso [['velocimeter', 24.0], ['position', 61.5]]  
+  vikram mpc vel_radar_laser_spread 1115 crash ['horizontal_speed_ok'] vz -0.33 vh 1.05 tilt 2.5 fuel 67.6 err 1.22 div 0 abort iso [['velocimeter', 26.5], ['altimeter', 50.0]]  
+  vikram mpc vel_x_cam_out 1115 crash ['horizontal_speed_ok'] vz -0.2 vh 0.59 tilt 4.9 fuel 71.7 err 3.37 div 1  iso [['velocimeter', 25.5]]  
+results 16 of 16 errors []
+clean      new    landed 4/4 abort 0 on hazard 0 | changes [0, 0, 0, 0] | worst error 0.68 m | least fuel 81.4 kg
+hazard100  new    landed 4/4 abort 0 on hazard 0 | changes [1, 1, 1, 1] | worst error 0.75 m | least fuel 78.6 kg
+hazard60   new    landed 4/4 abort 0 on hazard 0 | changes [1, 1, 1, 1] | worst error 1.08 m | least fuel 77.7 kg
+hazard25   new    landed 2/4 abort 0 on hazard 0 | changes [1, 1, 1, 1] | worst error 2.52 m | least fuel 78.3 kg
+clean 1214 landed [] changes 0 after 0   fuel 82.1 err 0.68 final SAFE [] {'>150': {'UNCERTAIN': 23, 'SAFE': 12}, '80-160': {'SAFE': 64}, '30-80': {'SAFE': 10}, '<30': {'SAFE': 18}}
+clean 1215 landed [] changes 0 after 0   fuel 81.9 err 0.39 final SAFE [] {'>150': {'UNCERTAIN': 32, 'SAFE': 3}, '80-160': {'SAFE': 63}, '30-80': {'SAFE': 10}, '<30': {'SAFE': 19}}
+clean 1216 landed [] changes 0 after 0   fuel 81.4 err 0.35 final SAFE [] {'>150': {'UNCERTAIN': 15, 'SAFE': 20}, '80-160': {'SAFE': 63}, '30-80': {'SAFE': 10}, '<30': {'SAFE': 19}}
+clean 1217 landed [] changes 0 after 0   fuel 82.4 err 0.04 final SAFE [] {'>150': {'UNCERTAIN': 30, 'SAFE': 4}, '80-160': {'SAFE': 64}, '30-80': {'SAFE': 10}, '<30': {'SAFE': 19}}
+hazard100 1214 landed [] changes 1 after 1   fuel 79.5 err 0.75 final SAFE [] {'>150': {'UNCERTAIN': 23, 'SAFE': 12}, '80-160': {'SAFE': 63, 'UNSAFE': 1}, '30-80': {'SAFE': 13}, '<30': {'SAFE': 18}}
+hazard100 1215 landed [] changes 1 after 1   fuel 79.8 err 0.63 final SAFE [] {'>150': {'UNCERTAIN': 32, 'SAFE': 3}, '80-160': {'SAFE': 62, 'UNSAFE': 1}, '30-80': {'SAFE': 12}, '<30': {'SAFE': 18}}
+hazard100 1216 landed [] changes 1 after 1   fuel 78.6 err 0.16 final SAFE [] {'>150': {'UNCERTAIN': 15, 'SAFE': 20}, '80-160': {'SAFE': 62, 'UNSAFE': 1}, '30-80': {'SAFE': 13}, '<30': {'SAFE': 19}}
+hazard100 1217 landed [] changes 1 after 1   fuel 79.8 err 0.29 final SAFE [] {'>150': {'UNCERTAIN': 30, 'SAFE': 4}, '80-160': {'SAFE': 63, 'UNSAFE': 1}, '30-80': {'SAFE': 13}, '<30': {'SAFE': 18}}
+hazard25 1214 crash ['horizontal_speed_ok'] changes 1 after 1   fuel 78.9 err 2.52 final SAFE [] {'>150': {'UNCERTAIN': 23, 'SAFE': 12}, '80-160': {'SAFE': 64}, '30-80': {'SAFE': 10}, '<30': {'SAFE': 21, 'UNSAFE': 1}}
+hazard25 1215 crash ['horizontal_speed_ok'] changes 1 after 1   fuel 79.5 err 2.28 final SAFE [] {'>150': {'UNCERTAIN': 32, 'SAFE': 3}, '80-160': {'SAFE': 63}, '30-80': {'SAFE': 10}, '<30': {'SAFE': 20, 'UNSAFE': 1}}
+hazard25 1216 landed [] changes 1 after 1   fuel 78.3 err 1.76 final SAFE [] {'>150': {'UNCERTAIN': 15, 'SAFE': 20}, '80-160': {'SAFE': 63}, '30-80': {'SAFE': 10}, '<30': {'SAFE': 22, 'UNSAFE': 1}}
+hazard25 1217 landed [] changes 1 after 1   fuel 81.0 err 1.45 final SAFE [] {'>150': {'UNCERTAIN': 30, 'SAFE': 4}, '80-160': {'SAFE': 64}, '30-80': {'SAFE': 10}, '<30': {'SAFE': 18, 'UNSAFE': 1}}
+hazard60 1214 landed [] changes 1 after 1   fuel 78.9 err 1.08 final SAFE [] {'>150': {'UNCERTAIN': 23, 'SAFE': 12}, '80-160': {'SAFE': 64}, '30-80': {'SAFE': 11, 'UNSAFE': 1}, '<30': {'SAFE': 19}}
+hazard60 1215 landed [] changes 1 after 1   fuel 79.5 err 0.94 final SAFE [] {'>150': {'UNCERTAIN': 32, 'SAFE': 3}, '80-160': {'SAFE': 63}, '30-80': {'SAFE': 10, 'UNSAFE': 1}, '<30': {'SAFE': 19}}
+hazard60 1216 landed [] changes 1 after 1   fuel 77.7 err 0.49 final SAFE [] {'>150': {'UNCERTAIN': 15, 'SAFE': 20}, '80-160': {'SAFE': 63}, '30-80': {'SAFE': 14, 'UNSAFE': 1}, '<30': {'SAFE': 20}}
+hazard60 1217 landed [] changes 1 after 1   fuel 79.3 err 0.77 final SAFE [] {'>150': {'UNCERTAIN': 30, 'SAFE': 4}, '80-160': {'SAFE': 64}, '30-80': {'SAFE': 12, 'UNSAFE': 1}, '<30': {'SAFE': 18}}
+exit 0 end 04:15:30
+
+[exited with code 0]

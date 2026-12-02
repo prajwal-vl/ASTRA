@@ -1,0 +1,63 @@
+﻿{
+  "run_id": "touchdown_ppo_clone_20261201_150601",
+  "status": "completed",
+  "started_at": "2026-12-01T15:06:01.442135+00:00",
+  "seed": 11,
+  "reinforcement_learning_steps": 0,
+  "method": "Behaviour cloning of PID demonstrations only (no reinforcement learning)",
+  "trained_for": "ASTRA default Mars lander",
+  "demo_flights": 150,
+  "hyperparameters": {
+    "learning_rate": 0.0001,
+    "n_steps": 1024,
+    "batch_size": 512,
+    "gamma": 0.995,
+    "policy_kwargs": {
+      "net_arch": [
+        128,
+        128
+      ],
+      "log_std_init": -1.6
+    }
+  },
+  "pass_rules": {
+    "test_flights": 50,
+    "first_test_seed": 40000000,
+    "min_success_rate": 0.9,
+    "max_mean_landing_error_m": 5.0
+  },
+  "versions": {
+    "python": "3.12.16",
+    "torch": "2.15.0+cpu",
+    "stable_baselines3": "2.9.2",
+    "numpy": "2.5.5"
+  },
+  "training": {
+    "demo_success_rate": 0.9533333333333334,
+    "bc_epochs": 40,
+    "bc_samples": 91146,
+    "bc_action_mse": 0.0019147426599915092,
+    "bc_value_mse": 76.37080366492776,
+    "seconds": 798.8
+  },
+  "resumed": "The guard step was interrupted. This run finished with the same model, test flights and rules.",
+  "test": {
+    "episodes": 50,
+    "mean_return": 78.55000746225296,
+    "success_rate": 1.0,
+    "mean_landing_error_m": 2.0665490010339007,
+    "mean_touchdown_speed": 0.44411236464760734,
+    "mean_fuel_kg": 183.2086518767738,
+    "mean_length": 600.4,
+    "outcomes": {
+      "landed": 50
+    }
+  },
+  "pid_on_the_same_flights": {
+    "episodes": 50,
+    "success_rate": 1.0,
+    "mean_landing_error_m": 2.786331165637238
+  },
+  "guard_samples": 14205,
+  "finished_at": "2026-12-01T15:46:33.817247+00:00"
+}

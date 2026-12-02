@@ -1,0 +1,13 @@
+NOTE: run through the API at 10x (the app has 8x and 16x). The late-hazard check used a 22 m hazard, but the app's button adds a 6 m one.
+
+Normal landing: landed | error 0.20 m | fuel 70.6 kg | 205.1 s | site changes 0 | isolated {}
+Speed sensor fault: landed | error 0.18 m | fuel 71.3 kg | 204.3 s | site changes 0 | isolated {'velocimeter': 26.0}
+Two faults: landed | error 1.15 m | fuel 68.9 kg | 206.4 s | site changes 0 | isolated {'altimeter': 48.5, 'velocimeter': 26.0}
+Radar fault: landed | error 0.32 m | fuel 43.5 kg | 262.4 s | site changes 0 | isolated {'altimeter': 22.0}
+Late hazard: landed | error 0.52 m | fuel 69.0 kg | 209.8 s | site changes 1 | isolated {} | hazard at 118 m
+Impossible start: crash | error 1.03 m | fuel 174.3 kg | 23.4 s | site changes 0 | isolated {}
+AI guard: landed | error 0.69 m | fuel 191.1 kg | 87.5 s | site changes 0 | isolated {} | in control pid
+custom mission saved; only its used id stops it being saved again: True
+Custom mission (gravity 2.0, no laser, radar fault): landed | error 0.22 m | fuel 36.4 kg | 228.1 s | site changes 0 | isolated {'altimeter': 24.5}
+deleted: {'deleted': 'release2_check'}
+vehicles: ['astra_default_mars', 'vikram', 'insight', 'pragyan', 'perseverance']

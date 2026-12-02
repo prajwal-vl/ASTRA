@@ -1,0 +1,102 @@
+{
+  "format": "astra-mission",
+  "version": 1,
+  "id": "cad_test_lander",
+  "name": "CAD Test Lander",
+  "spacecraft": {
+    "name": "CAD Test Lander",
+    "lander": {
+      "dry_mass": 800,
+      "fuel_mass": 200,
+      "max_thrust": 3200,
+      "min_throttle": 0.15,
+      "isp": 300,
+      "max_lateral_thrust": 116,
+      "max_torque": [
+        120,
+        120,
+        60
+      ],
+      "rcs_arm": 1,
+      "inertia_full": [
+        520.83,
+        520.83,
+        666.67
+      ],
+      "footprint_radius": 1.4142,
+      "leg_height": 0.75,
+      "ref_area": 4
+    },
+    "limits": {
+      "max_vertical_speed": 2,
+      "max_horizontal_speed": 0.5,
+      "max_tilt_deg": 10,
+      "max_slope_deg": 12,
+      "max_rock_height": 0.4
+    },
+    "cad_total_mass_kg": 1000,
+    "sources": [],
+    "notes": [
+      "Size, footprint, drag area, centre-of-mass height and inertia were measured from test_lander.stl, a 2 x 2 x 1.5 m test box. These values assume the mass is spread evenly.",
+      "This is a test shape, not a real spacecraft. Its masses, engine and limits are test values, mostly copied from ASTRA's Vikram model."
+    ]
+  },
+  "environment": {
+    "base": "moon",
+    "gravity": 2,
+    "air_density": 0,
+    "wind": [
+      0,
+      0
+    ],
+    "gusts": 0,
+    "roughness": 6,
+    "slope_deg": 2.5,
+    "craters": 50,
+    "rocks_per_km2": 1000,
+    "sun_elevation_deg": 25,
+    "sun_azimuth_deg": 90
+  },
+  "sensors": {
+    "radar": true,
+    "laser": false,
+    "trn": true,
+    "velocimeter": true,
+    "speed_camera": true,
+    "hazard": "camera"
+  },
+  "landing": {
+    "start_position": [
+      -300,
+      150,
+      1400
+    ],
+    "start_velocity": [
+      6,
+      -3,
+      -28
+    ],
+    "target": [
+      0,
+      0
+    ],
+    "engine_start_height": 2400,
+    "seed": 1002,
+    "controller": "pid",
+    "hovers": [
+      {
+        "height": 150,
+        "seconds": 10
+      }
+    ]
+  },
+  "faults": [
+    {
+      "sensor": "radar",
+      "kind": "drift",
+      "trigger": "time",
+      "at": 20,
+      "value": 1
+    }
+  ]
+}

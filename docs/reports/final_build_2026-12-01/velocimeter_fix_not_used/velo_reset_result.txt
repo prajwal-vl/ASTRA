@@ -1,0 +1,98 @@
+﻿{"fix": false, "case": "velo", "seed": 605, "outcome": "crash", "abort": true, "isolated": {"velocimeter": 50.6}, "wrong": [], "fuel": 118.1, "nav_error": 191.6, "vz": -13.42}
+{"fix": true, "case": "velo", "seed": 605, "outcome": "landed", "abort": false, "isolated": {"velocimeter": 50.6}, "wrong": [], "fuel": 46.6, "nav_error": 0.4, "vz": -0.65}
+{"fix": false, "case": "velo", "seed": 701, "outcome": "landed", "abort": false, "isolated": {"velocimeter": 42.1}, "wrong": [], "fuel": 40.1, "nav_error": 0.8, "vz": -0.66}
+{"fix": true, "case": "velo", "seed": 701, "outcome": "landed", "abort": false, "isolated": {"velocimeter": 42.1}, "wrong": [], "fuel": 42.2, "nav_error": 0.6, "vz": -0.68}
+{"fix": false, "case": "velo", "seed": 702, "outcome": "landed", "abort": false, "isolated": {"velocimeter": 44.6}, "wrong": [], "fuel": 40.2, "nav_error": 1.5, "vz": -0.69}
+{"fix": true, "case": "velo", "seed": 702, "outcome": "landed", "abort": false, "isolated": {"velocimeter": 44.6}, "wrong": [], "fuel": 43.3, "nav_error": 1.1, "vz": -0.65}
+{"fix": false, "case": "velo", "seed": 703, "outcome": "landed", "abort": false, "isolated": {"velocimeter": 42.6}, "wrong": [], "fuel": 41.5, "nav_error": 0.5, "vz": -0.67}
+{"fix": true, "case": "velo", "seed": 703, "outcome": "landed", "abort": false, "isolated": {"velocimeter": 42.6}, "wrong": [], "fuel": 41.6, "nav_error": 1.2, "vz": -0.66}
+{"fix": false, "case": "velo", "seed": 704, "outcome": "crash", "abort": true, "isolated": {"velocimeter": 41.6}, "wrong": [], "fuel": 34.3, "nav_error": 1.0, "vz": -0.74}
+{"fix": true, "case": "velo", "seed": 704, "outcome": "landed", "abort": false, "isolated": {"velocimeter": 41.6}, "wrong": [], "fuel": 41.6, "nav_error": 1.2, "vz": -0.68}
+{"fix": false, "case": "velo", "seed": 705, "outcome": "landed", "abort": false, "isolated": {"velocimeter": 39.1}, "wrong": [], "fuel": 41.9, "nav_error": 1.1, "vz": -0.67}
+{"fix": true, "case": "velo", "seed": 705, "outcome": "landed", "abort": false, "isolated": {"velocimeter": 39.1}, "wrong": [], "fuel": 42.4, "nav_error": 1.8, "vz": -0.69}
+{"fix": false, "case": "velo", "seed": 706, "outcome": "landed", "abort": false, "isolated": {"velocimeter": 41.1}, "wrong": [], "fuel": 39.8, "nav_error": 1.6, "vz": -0.62}
+{"fix": true, "case": "velo", "seed": 706, "outcome": "landed", "abort": false, "isolated": {"velocimeter": 41.1}, "wrong": [], "fuel": 41.8, "nav_error": 2.7, "vz": -0.67}
+{"fix": false, "case": "velo", "seed": 707, "outcome": "landed", "abort": false, "isolated": {"velocimeter": 42.1}, "wrong": [], "fuel": 37.2, "nav_error": 1.0, "vz": -0.66}
+{"fix": true, "case": "velo", "seed": 707, "outcome": "landed", "abort": false, "isolated": {"velocimeter": 42.1}, "wrong": [], "fuel": 40.1, "nav_error": 0.7, "vz": -0.68}
+{"fix": false, "case": "velo", "seed": 708, "outcome": "landed", "abort": false, "isolated": {"velocimeter": 37.6}, "wrong": [], "fuel": 40.7, "nav_error": 1.8, "vz": -0.65}
+{"fix": true, "case": "velo", "seed": 708, "outcome": "landed", "abort": false, "isolated": {"velocimeter": 37.6}, "wrong": [], "fuel": 40.0, "nav_error": 2.3, "vz": -0.66}
+{"fix": false, "case": "velo", "seed": 709, "outcome": "crash", "abort": false, "isolated": {"altimeter": 57.6, "velocimeter": 43.6}, "wrong": ["altimeter"], "fuel": 6.4, "nav_error": 1.7, "vz": -0.67}
+{"fix": true, "case": "velo", "seed": 709, "outcome": "landed", "abort": false, "isolated": {"velocimeter": 43.6}, "wrong": [], "fuel": 44.0, "nav_error": 0.7, "vz": -0.69}
+{"fix": false, "case": "velo", "seed": 710, "outcome": "landed", "abort": false, "isolated": {"velocimeter": 42.1}, "wrong": [], "fuel": 38.1, "nav_error": 0.5, "vz": -0.67}
+{"fix": true, "case": "velo", "seed": 710, "outcome": "landed", "abort": false, "isolated": {"velocimeter": 42.1}, "wrong": [], "fuel": 40.5, "nav_error": 1.9, "vz": -0.67}
+{"fix": false, "case": "velo+radar45", "seed": 701, "outcome": "crash", "abort": false, "isolated": {"altimeter_laser": 49.2, "velocimeter": 42.1, "position": 56.1}, "wrong": ["altimeter_laser", "position"], "fuel": 56.2, "nav_error": 212.0, "vz": -2.26}
+{"fix": true, "case": "velo+radar45", "seed": 701, "outcome": "crash", "abort": false, "isolated": {"altimeter_laser": 49.2, "velocimeter": 42.1, "position": 56.1}, "wrong": ["altimeter_laser", "position"], "fuel": 55.5, "nav_error": 190.5, "vz": -2.44}
+{"fix": false, "case": "velo+radar45", "seed": 702, "outcome": "crash", "abort": false, "isolated": {"altimeter_laser": 49.3, "velocimeter": 44.6, "position": 57.6}, "wrong": ["altimeter_laser", "position"], "fuel": 56.5, "nav_error": 260.8, "vz": -2.45}
+{"fix": true, "case": "velo+radar45", "seed": 702, "outcome": "crash", "abort": false, "isolated": {"altimeter_laser": 49.3, "velocimeter": 44.6, "position": 57.6}, "wrong": ["altimeter_laser", "position"], "fuel": 58.8, "nav_error": 221.5, "vz": -2.3}
+{"fix": false, "case": "velo+radar45", "seed": 703, "outcome": "crash", "abort": false, "isolated": {"altimeter_laser": 49.1, "velocimeter": 42.6, "position": 59.6}, "wrong": ["altimeter_laser", "position"], "fuel": 55.9, "nav_error": 301.3, "vz": -2.49}
+{"fix": true, "case": "velo+radar45", "seed": 703, "outcome": "crash", "abort": false, "isolated": {"altimeter_laser": 49.1, "velocimeter": 42.6, "position": 59.1}, "wrong": ["altimeter_laser", "position"], "fuel": 57.8, "nav_error": 216.7, "vz": -2.38}
+{"fix": false, "case": "velo+radar45", "seed": 704, "outcome": "crash", "abort": true, "isolated": {"altimeter_laser": 49.1, "velocimeter": 41.6, "position": 59.6}, "wrong": ["altimeter_laser", "position"], "fuel": 68.3, "nav_error": 174.9, "vz": -4.74}
+{"fix": true, "case": "velo+radar45", "seed": 704, "outcome": "crash", "abort": true, "isolated": {"altimeter_laser": 49.1, "velocimeter": 41.6, "position": 59.6}, "wrong": ["altimeter_laser", "position"], "fuel": 67.0, "nav_error": 208.0, "vz": -4.7}
+{"fix": false, "case": "velo+radar45", "seed": 705, "outcome": "crash", "abort": false, "isolated": {"altimeter_laser": 49.3, "velocimeter": 39.1, "position": 59.1}, "wrong": ["altimeter_laser", "position"], "fuel": 57.6, "nav_error": 203.6, "vz": -2.4}
+{"fix": true, "case": "velo+radar45", "seed": 705, "outcome": "crash", "abort": false, "isolated": {"altimeter_laser": 49.3, "velocimeter": 39.1, "position": 58.6}, "wrong": ["altimeter_laser", "position"], "fuel": 57.8, "nav_error": 203.0, "vz": -2.34}
+{"fix": false, "case": "velo+radar80", "seed": 701, "outcome": "landed", "abort": false, "isolated": {"altimeter": 84.1, "velocimeter": 42.1}, "wrong": [], "fuel": 4.4, "nav_error": 2.0, "vz": -0.69}
+{"fix": true, "case": "velo+radar80", "seed": 701, "outcome": "crash", "abort": false, "isolated": {"altimeter": 84.2, "velocimeter": 42.1}, "wrong": [], "fuel": 0.0, "nav_error": 2.4, "vz": -5.27}
+{"fix": false, "case": "velo+radar80", "seed": 702, "outcome": "crash", "abort": false, "isolated": {"altimeter_laser": 84.2, "velocimeter": 44.6, "position": 90.6}, "wrong": ["altimeter_laser", "position"], "fuel": 43.4, "nav_error": 225.2, "vz": -2.21}
+{"fix": true, "case": "velo+radar80", "seed": 702, "outcome": "crash", "abort": true, "isolated": {"altimeter_laser": 84.1, "velocimeter": 44.6, "position": 90.6}, "wrong": ["altimeter_laser", "position"], "fuel": 77.5, "nav_error": 113.1, "vz": -3.32}
+{"fix": false, "case": "velo+radar80", "seed": 703, "outcome": "crash", "abort": false, "isolated": {"altimeter_laser": 84.4, "velocimeter": 42.6, "position": 95.6}, "wrong": ["altimeter_laser", "position"], "fuel": 41.0, "nav_error": 271.1, "vz": -2.3}
+{"fix": true, "case": "velo+radar80", "seed": 703, "outcome": "crash", "abort": false, "isolated": {"altimeter": 84.5, "velocimeter": 42.6}, "wrong": [], "fuel": 0.0, "nav_error": 1.3, "vz": -6.9}
+{"fix": false, "case": "velo+radar80", "seed": 704, "outcome": "crash", "abort": true, "isolated": {"altimeter": 84.1, "velocimeter": 41.6}, "wrong": [], "fuel": 0.0, "nav_error": 2.8, "vz": -7.15}
+{"fix": true, "case": "velo+radar80", "seed": 704, "outcome": "crash", "abort": true, "isolated": {"altimeter": 84.0, "velocimeter": 41.6}, "wrong": [], "fuel": 0.0, "nav_error": 1.1, "vz": -7.79}
+{"fix": false, "case": "velo+radar80", "seed": 705, "outcome": "landed", "abort": false, "isolated": {"altimeter": 84.2, "velocimeter": 39.1}, "wrong": [], "fuel": 5.2, "nav_error": 1.6, "vz": -0.68}
+{"fix": true, "case": "velo+radar80", "seed": 705, "outcome": "crash", "abort": false, "isolated": {"altimeter": 84.5, "velocimeter": 39.1}, "wrong": [], "fuel": 0.0, "nav_error": 0.5, "vz": -5.44}
+{"fix": false, "case": "velo+laser45", "seed": 701, "outcome": "landed", "abort": false, "isolated": {"altimeter_laser": 49.1, "velocimeter": 42.1}, "wrong": [], "fuel": 3.8, "nav_error": 0.7, "vz": -0.67}
+{"fix": true, "case": "velo+laser45", "seed": 701, "outcome": "landed", "abort": false, "isolated": {"altimeter_laser": 49.1, "velocimeter": 42.1}, "wrong": [], "fuel": 6.3, "nav_error": 1.5, "vz": -0.68}
+{"fix": false, "case": "velo+laser45", "seed": 702, "outcome": "landed", "abort": false, "isolated": {"altimeter_laser": 49.0, "velocimeter": 44.6}, "wrong": [], "fuel": 3.9, "nav_error": 1.2, "vz": -0.67}
+{"fix": true, "case": "velo+laser45", "seed": 702, "outcome": "landed", "abort": false, "isolated": {"altimeter_laser": 49.0, "velocimeter": 44.6}, "wrong": [], "fuel": 8.3, "nav_error": 3.3, "vz": -0.73}
+{"fix": false, "case": "velo+laser45", "seed": 703, "outcome": "landed", "abort": false, "isolated": {"altimeter_laser": 49.3, "velocimeter": 42.6}, "wrong": [], "fuel": 4.2, "nav_error": 1.9, "vz": -0.65}
+{"fix": true, "case": "velo+laser45", "seed": 703, "outcome": "landed", "abort": false, "isolated": {"altimeter_laser": 49.3, "velocimeter": 42.6}, "wrong": [], "fuel": 7.9, "nav_error": 0.9, "vz": -0.72}
+{"fix": false, "case": "velo+laser45", "seed": 704, "outcome": "crash", "abort": true, "isolated": {"altimeter_laser": 49.2, "velocimeter": 41.6}, "wrong": [], "fuel": 0.0, "nav_error": 1.4, "vz": -2.05}
+{"fix": true, "case": "velo+laser45", "seed": 704, "outcome": "landed", "abort": true, "isolated": {"altimeter_laser": 49.2, "velocimeter": 41.6}, "wrong": [], "fuel": 3.4, "nav_error": 2.0, "vz": -0.67}
+{"fix": false, "case": "velo+laser45", "seed": 705, "outcome": "landed", "abort": false, "isolated": {"altimeter_laser": 49.0, "velocimeter": 39.1}, "wrong": [], "fuel": 4.2, "nav_error": 2.0, "vz": -0.68}
+{"fix": true, "case": "velo+laser45", "seed": 705, "outcome": "landed", "abort": false, "isolated": {"altimeter_laser": 49.0, "velocimeter": 39.1}, "wrong": [], "fuel": 5.2, "nav_error": 1.3, "vz": -0.65}
+{"fix": false, "case": "velo+laser80", "seed": 701, "outcome": "landed", "abort": false, "isolated": {"altimeter_laser": 84.3, "velocimeter": 42.1}, "wrong": [], "fuel": 4.3, "nav_error": 2.0, "vz": -0.68}
+{"fix": true, "case": "velo+laser80", "seed": 701, "outcome": "crash", "abort": false, "isolated": {"altimeter_laser": 84.3, "velocimeter": 42.1}, "wrong": [], "fuel": 0.0, "nav_error": 2.4, "vz": -5.29}
+{"fix": false, "case": "velo+laser80", "seed": 702, "outcome": "crash", "abort": false, "isolated": {"altimeter_laser": 84.1, "velocimeter": 44.6}, "wrong": [], "fuel": 0.0, "nav_error": 2.0, "vz": -4.29}
+{"fix": true, "case": "velo+laser80", "seed": 702, "outcome": "landed", "abort": false, "isolated": {"altimeter_laser": 84.1, "velocimeter": 44.6}, "wrong": [], "fuel": 13.1, "nav_error": 2.2, "vz": -0.7}
+{"fix": false, "case": "velo+laser80", "seed": 703, "outcome": "landed", "abort": false, "isolated": {"altimeter_laser": 84.0, "velocimeter": 42.6}, "wrong": [], "fuel": 6.4, "nav_error": 1.6, "vz": -0.7}
+{"fix": true, "case": "velo+laser80", "seed": 703, "outcome": "crash", "abort": false, "isolated": {"altimeter_laser": 83.9, "velocimeter": 42.6}, "wrong": [], "fuel": 0.0, "nav_error": 0.9, "vz": -6.08}
+{"fix": false, "case": "velo+laser80", "seed": 704, "outcome": "crash", "abort": true, "isolated": {"altimeter_laser": 84.3, "velocimeter": 41.6}, "wrong": [], "fuel": 0.0, "nav_error": 1.0, "vz": -7.61}
+{"fix": true, "case": "velo+laser80", "seed": 704, "outcome": "landed", "abort": true, "isolated": {"altimeter_laser": 84.2, "velocimeter": 41.6}, "wrong": [], "fuel": 8.8, "nav_error": 0.3, "vz": -0.7}
+{"fix": false, "case": "velo+laser80", "seed": 705, "outcome": "landed", "abort": false, "isolated": {"altimeter_laser": 84.1, "velocimeter": 39.1}, "wrong": [], "fuel": 4.9, "nav_error": 1.5, "vz": -0.7}
+{"fix": true, "case": "velo+laser80", "seed": 705, "outcome": "crash", "abort": false, "isolated": {"altimeter_laser": 84.1, "velocimeter": 39.1}, "wrong": [], "fuel": 0.0, "nav_error": 0.3, "vz": -5.59}
+{"fix": false, "case": "velo+trn45", "seed": 701, "outcome": "crash", "abort": true, "isolated": {"altimeter": 55.6, "velocimeter": 42.1, "position": 83.1}, "wrong": ["altimeter"], "fuel": 16.4, "nav_error": 391.4, "vz": -0.77}
+{"fix": true, "case": "velo+trn45", "seed": 701, "outcome": "crash", "abort": true, "isolated": {"velocimeter": 42.1, "position": 68.1}, "wrong": [], "fuel": 44.6, "nav_error": 61.6, "vz": -0.46}
+{"fix": false, "case": "velo+trn45", "seed": 702, "outcome": "crash", "abort": true, "isolated": {"altimeter": 51.6, "velocimeter": 44.6, "position": 79.6}, "wrong": ["altimeter"], "fuel": 3.9, "nav_error": 437.2, "vz": -0.66}
+{"fix": true, "case": "velo+trn45", "seed": 702, "outcome": "crash", "abort": true, "isolated": {"velocimeter": 44.6, "position": 63.6}, "wrong": [], "fuel": 58.4, "nav_error": 141.3, "vz": -0.7}
+{"fix": false, "case": "velo+trn45", "seed": 703, "outcome": "crash", "abort": true, "isolated": {"altimeter": 53.1, "velocimeter": 42.6, "position": 80.6}, "wrong": ["altimeter"], "fuel": 0.0, "nav_error": 769.2, "vz": -22.51}
+{"fix": true, "case": "velo+trn45", "seed": 703, "outcome": "crash", "abort": true, "isolated": {"altimeter": 234.1, "velocimeter": 42.6, "position": 60.6}, "wrong": ["altimeter"], "fuel": 0.0, "nav_error": 1526.6, "vz": -22.34}
+{"fix": false, "case": "velo+trn45", "seed": 704, "outcome": "crash", "abort": true, "isolated": {"altimeter": 52.1, "velocimeter": 41.6, "position": 80.6}, "wrong": ["altimeter"], "fuel": 17.8, "nav_error": 95.8, "vz": -0.7}
+{"fix": true, "case": "velo+trn45", "seed": 704, "outcome": "landed", "abort": true, "isolated": {"velocimeter": 41.6, "position": 63.1}, "wrong": [], "fuel": 58.7, "nav_error": 18.7, "vz": -0.69}
+{"fix": false, "case": "velo+trn45", "seed": 705, "outcome": "crash", "abort": true, "isolated": {"velocimeter": 39.1, "position": 61.6}, "wrong": [], "fuel": 5.1, "nav_error": 205.9, "vz": -0.75}
+{"fix": true, "case": "velo+trn45", "seed": 705, "outcome": "crash", "abort": true, "isolated": {"velocimeter": 39.1, "position": 61.6}, "wrong": [], "fuel": 0.0, "nav_error": 194.2, "vz": -22.46}
+{"fix": false, "case": "velo+trn80", "seed": 701, "outcome": "crash", "abort": true, "isolated": {"velocimeter": 42.1, "position": 96.6}, "wrong": [], "fuel": 46.2, "nav_error": 47.1, "vz": -0.6}
+{"fix": true, "case": "velo+trn80", "seed": 701, "outcome": "crash", "abort": true, "isolated": {"velocimeter": 42.1, "position": 96.6}, "wrong": [], "fuel": 56.3, "nav_error": 160.3, "vz": -0.73}
+{"fix": false, "case": "velo+trn80", "seed": 702, "outcome": "crash", "abort": true, "isolated": {"velocimeter": 44.6, "position": 101.1}, "wrong": [], "fuel": 20.7, "nav_error": 270.4, "vz": -0.65}
+{"fix": true, "case": "velo+trn80", "seed": 702, "outcome": "crash", "abort": true, "isolated": {"velocimeter": 44.6, "position": 101.1}, "wrong": [], "fuel": 39.8, "nav_error": 200.6, "vz": -0.78}
+{"fix": false, "case": "velo+trn80", "seed": 703, "outcome": "crash", "abort": false, "isolated": {"velocimeter": 42.6, "position": 94.1}, "wrong": [], "fuel": 4.8, "nav_error": 655.3, "vz": -0.86}
+{"fix": true, "case": "velo+trn80", "seed": 703, "outcome": "crash", "abort": false, "isolated": {"velocimeter": 42.6, "position": 94.1}, "wrong": [], "fuel": 0.8, "nav_error": 227.0, "vz": -0.54}
+{"fix": false, "case": "velo+trn80", "seed": 704, "outcome": "crash", "abort": true, "isolated": {"velocimeter": 41.6, "position": 98.1}, "wrong": [], "fuel": 42.6, "nav_error": 29.0, "vz": -0.3}
+{"fix": true, "case": "velo+trn80", "seed": 704, "outcome": "crash", "abort": true, "isolated": {"velocimeter": 41.6, "position": 98.1}, "wrong": [], "fuel": 50.8, "nav_error": 45.6, "vz": -0.69}
+{"fix": false, "case": "velo+trn80", "seed": 705, "outcome": "crash", "abort": true, "isolated": {"velocimeter": 39.1, "position": 97.6}, "wrong": [], "fuel": 54.8, "nav_error": 59.5, "vz": -0.61}
+{"fix": true, "case": "velo+trn80", "seed": 705, "outcome": "crash", "abort": true, "isolated": {"velocimeter": 39.1, "position": 97.6}, "wrong": [], "fuel": 51.8, "nav_error": 4.9, "vz": -0.67}
+
+CASE           landed now/fixed   missions with a wrong isolation now/fixed
+velo           8/10 -> 10/10          1 -> 0
+velo+radar45   0/5 -> 0/5          5 -> 5
+velo+radar80   2/5 -> 0/5          2 -> 1
+velo+laser45   4/5 -> 5/5          0 -> 0
+velo+laser80   3/5 -> 2/5          0 -> 0
+velo+trn45     0/5 -> 1/5          4 -> 1
+velo+trn80     0/5 -> 0/5          0 -> 0
+PASS 1. seed 605 lands
+PASS 2. velocimeter only: landed 8 -> 10 of 10, wrong 1 -> 0, newly crashed []
+FAIL 3. two faults: landed 9 -> 8 of 30, wrong 11 -> 7
+PASS 4. no errors
+seed 605 now: {'fix': False, 'case': 'velo', 'seed': 605, 'outcome': 'crash', 'abort': True, 'isolated': {'velocimeter': 50.6}, 'wrong': [], 'fuel': 118.1, 'nav_error': 191.6, 'vz': -13.42} 
+seed 605 fixed: {'fix': True, 'case': 'velo', 'seed': 605, 'outcome': 'landed', 'abort': False, 'isolated': {'velocimeter': 50.6}, 'wrong': [], 'fuel': 46.6, 'nav_error': 0.4, 'vz': -0.65}
+RESULT: FAIL
